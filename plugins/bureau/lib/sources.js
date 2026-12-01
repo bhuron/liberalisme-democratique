@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -36,6 +37,96 @@ export function listSourceMetas(root) {
 
 export function readSourceText(root, id) {
   return readText(path.join(sourceDir(root, id), 'text.txt'), null);
+}
+
+/**
+ * Extract text from a local PDF, Markdown or text document.
+ * PDF uses pdftotext; Markdown/text are read as-is.
+ */
+export function extractDocument(file) {
+  const absolute = path.resolve(file);
+  if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) {
+    throw new Error(`Document introuvable : ${absolute}`);
+  }
+  const extension = path.extname(absolute).toLowerCase();
+  const name = path.basename(absolute, extension);
+  let text;
+  let kind;
+
+  if (extension === '.pdf') {
+    const result = spawnSync('pdftotext', ['-layout', absolute, '-'], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    if (result.error) {
+      throw new Error(
+        "Lecture PDF impossible : pdftotext est introuvable ou n'a pas pu démarrer.",
+      );
+    }
+    if (result.status !== 0) {
+      throw new Error(
+        `Lecture PDF impossible (pdftotext, code ${result.status}).`,
+      );
+    }
+    text = result.stdout;
+    kind = 'pdf';
+  } else if (['.md', '.mdx', '.markdown', '.txt'].includes(extension)) {
+    text = fs.readFileSync(absolute, 'utf8');
+    kind = extension.slice(1);
+  } else {
+    throw new Error(
+      `Format non pris en charge : ${extension || 'sans extension'} (PDF, Markdown ou texte).`,
+    );
+  }
+
+  const value = String(text ?? '').trim();
+  if (!value)
+    throw new Error(`Le document « ${name} » ne contient pas de texte.`);
+  const heading = value.match(/^#\s+(.+)$/m)?.[1]?.trim();
+  return {
+    path: absolute,
+    kind,
+    title: heading || name,
+    text: value,
+  };
+}
+
+/** Freeze a local document as a desk source. */
+export function createLocalSource(root, { file, title } = {}) {
+  const document = extractDocument(file);
+  const text = document.text;
+  const wordCount = text.split(/\s+/).filter(Boolean).length;
+  let id = Date.now();
+  while (fs.existsSync(sourceDir(root, id))) id += 1;
+  const directory = sourceDir(root, id);
+  fs.mkdirSync(directory, { recursive: true });
+
+  const now = nowIso();
+  const meta = {
+    bd_id: id,
+    title: String(title ?? '').trim() || document.title,
+    url: null,
+    original_url: null,
+    site: 'Document local',
+    author: null,
+    language: null,
+    published_at: null,
+    captured_at: now,
+    word_count: wordCount,
+    reading_time_minutes: Math.max(1, Math.round(wordCount / 200)),
+    excerpt: null,
+    hash: sha256(text),
+    coverage: { level: 'full', reasons: [], word_count: wordCount },
+    via: 'file',
+    kind: document.kind,
+    origin: path.relative(root, document.path) || document.path,
+    snapshot_at: now,
+    refreshed_at: null,
+  };
+
+  writeText(path.join(directory, 'text.txt'), text);
+  writeJson(path.join(directory, 'meta.json'), meta);
+  return meta;
 }
 
 /**

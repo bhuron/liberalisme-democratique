@@ -23,6 +23,7 @@ import {
   updatePiece,
 } from '../lib/pieces.js';
 import { parseFrontmatter } from '../lib/store.js';
+import { createLocalSource, readSourceText } from '../lib/sources.js';
 
 function write(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -596,6 +597,21 @@ test('the illustrator inserts a visual in place and writes a report', async () =
     ),
     true,
   );
+});
+
+test('a local markdown document becomes a desk source', () => {
+  const root = makeWorkspace();
+  const file = path.join(root, 'docs', 'note.md');
+  write(file, '# Note locale\n\nUn fait daté et une citation.\n');
+
+  const meta = createLocalSource(root, { file, title: 'Note locale' });
+  assert.equal(meta.site, 'Document local');
+  assert.equal(meta.title, 'Note locale');
+  assert.equal(meta.via, 'file');
+  assert.equal(meta.kind, 'md');
+  assert.equal(meta.coverage.level, 'full');
+  assert.ok(meta.word_count > 0);
+  assert.match(readSourceText(root, meta.bd_id), /Un fait daté/);
 });
 
 test('a piece and its draft can be renamed together', () => {

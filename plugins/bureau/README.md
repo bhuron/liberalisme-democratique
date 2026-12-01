@@ -82,7 +82,7 @@ pair of full articles.
 
 | Resource | Use |
 |---|---|
-| `ctx.tools` | `desk_status`, `desk_piece`, `desk_sources`, `desk_artifact`, `desk_angle`, `desk_instructions`, `desk_check`, `desk_run`, `desk_fix`, `desk_illustrate`, `desk_publish` |
+| `ctx.tools` | `desk_status`, `desk_piece`, `desk_sources` (bookmark captures + local PDF/Markdown/text), `desk_artifact`, `desk_angle`, `desk_instructions`, `desk_check`, `desk_run`, `desk_fix`, `desk_illustrate`, `desk_publish` |
 | `ctx.subagents` | One isolated `spawn` activation per role, with cwd, timeout and the caller as parent |
 | `ctx.agents` | One durable conversation per piece, created or resumed by the plugin |
 | `ctx.systemPrompt` | Per-agent section with the desk agent instructions and the live dossier |

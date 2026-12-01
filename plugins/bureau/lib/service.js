@@ -18,6 +18,7 @@ import {
   styleCardInstruction,
 } from './instructions.js';
 import {
+  addSources as addSourcesOnDisk,
   archivePiece as archivePieceOnDisk,
   artifactInfo,
   createPiece as createPieceOnDisk,
@@ -44,6 +45,8 @@ import {
   stageStatus,
 } from './pipeline.js';
 import {
+  createLocalSource,
+  extractDocument,
   listSourceMetas,
   readSourceMeta,
   readSourceText,
@@ -222,6 +225,17 @@ function timeoutSignal(signal, minutes) {
     signal: AbortSignal.any([signal, controller.signal]),
     clear: () => clearTimeout(timer),
   };
+}
+
+function resolveDocumentPath(root, file) {
+  let value = String(file ?? '').trim();
+  if (!value) throw new Error('Chemin de document manquant.');
+  if (value.startsWith('~/')) value = path.join(os.homedir(), value.slice(2));
+  const absolute = path.resolve(root, value);
+  if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) {
+    throw new Error(`Document introuvable : ${absolute}`);
+  }
+  return absolute;
 }
 
 /**
@@ -1172,6 +1186,31 @@ editorial/style/card.md ; les outils desk_* ciblent cette pièce par défaut.`;
         reader.close();
       }
     },
+    async readDocument(file) {
+      const root = await requireRoot();
+      const absolute = resolveDocumentPath(root, file);
+      const document = extractDocument(absolute);
+      const wordCount = document.text.split(/\s+/).filter(Boolean).length;
+      return {
+        path: absolute,
+        title: document.title,
+        kind: document.kind,
+        word_count: wordCount,
+        text: truncate(document.text, 24000),
+        truncated: document.text.length > 24000,
+      };
+    },
+    async importDocument({ slug, file, title }) {
+      const root = await requireRoot();
+      if (!readPiece(root, slug)) {
+        throw new Error(`La pièce « ${slug} » n'existe pas`);
+      }
+      const absolute = resolveDocumentPath(root, file);
+      const meta = createLocalSource(root, { file: absolute, title });
+      addSourcesOnDisk(root, slug, [meta.bd_id]);
+      return meta;
+    },
+
     async source(id) {
       const root = await requireRoot();
       const meta = readSourceMeta(root, id);

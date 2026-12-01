@@ -95,6 +95,20 @@ Les instructions des rôles sont dans `editorial/agent/roles/`. La charte est
 dans `editorial/style/card.md` ; le profil de registre dans
 `editorial/style/newsroom-profile.md`.
 
+## Documents locaux
+
+Un PDF, un Markdown ou un texte qui n'est pas dans bookmark-digest peut entrer
+dans une pièce :
+
+```text
+desk_sources({ action: "file", path: "docs/note.md" })
+desk_sources({ action: "import", path: "docs/note.md", title: "Note" })
+```
+
+`file` lit le document sans le figer ; `import` extrait le texte, le copie dans
+`editorial/sources/<id>/`, l'ajoute aux sources de la pièce et le rend visible
+aux spécialistes. Formats : PDF (via `pdftotext`), Markdown et texte.
+
 ## Publication
 
 Un article terminé peut être publié par la commande ou par l'outil de

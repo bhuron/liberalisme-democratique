@@ -189,17 +189,30 @@ export function registerTools(ctx, service, defineTool) {
     defineTool({
       name: 'desk_sources',
       description:
-        'Sources capturées : inbox de bookmark-digest, métadonnées figées, texte intégral, ou snapshot de nouvelles captures. Le desk fige une capture ; il ne relit pas la base pour une source déjà figée.',
+        'Sources : inbox de bookmark-digest, captures figées, ou documents locaux (PDF, Markdown, texte). Le desk fige une capture ou importe un document local dans la pièce ; il ne relit pas la base pour une source déjà figée.',
       parameters: {
         action: {
           type: 'string',
           required: true,
-          enum: ['list', 'inbox', 'get', 'snapshot'],
+          enum: ['list', 'inbox', 'get', 'snapshot', 'file', 'import'],
           description: 'Opération à effectuer.',
         },
         id: {
           type: 'integer',
           description: 'Identifiant de capture (action get).',
+        },
+        slug: {
+          type: 'string',
+          description: 'Slug de la pièce (action import).',
+        },
+        path: {
+          type: 'string',
+          description:
+            'Chemin du document local, relatif au workspace ou absolu (actions file/import).',
+        },
+        title: {
+          type: 'string',
+          description: 'Titre du document importé (facultatif).',
         },
         ids: {
           type: 'array',
@@ -218,7 +231,10 @@ export function registerTools(ctx, service, defineTool) {
       },
       isConcurrencySafe: WRITE,
       async execute(args, exec) {
-        if (isSubagent(exec) && args.action === 'snapshot') {
+        if (
+          isSubagent(exec) &&
+          ['snapshot', 'file', 'import'].includes(args.action)
+        ) {
           throw new Error(
             'Un spécialiste ne fige pas de source ; utilise les sources de la pièce.',
           );
@@ -241,6 +257,34 @@ export function registerTools(ctx, service, defineTool) {
                 `- [${article.id}] ${article.title} — ${article.site ?? 'sans site'} · ${article.word_count ?? '?'} mots · couverture ${article.coverage.level}${article.used_by.length ? ` · déjà dans ${article.used_by.map((entry) => entry.slug).join(', ')}` : ''}`,
             )
             .join('\n');
+        }
+        if (args.action === 'snapshot') {
+          const metas = await service.snapshotSources(args.ids ?? []);
+          return metas.map(formatSource).join('\n');
+        }
+        if (args.action === 'file') {
+          if (!args.path) throw new Error('path requis pour lire un document.');
+          const document = await service.readDocument(args.path);
+          return [
+            `# ${document.title}`,
+            `${document.kind} · ${document.word_count} mots · ${document.path}`,
+            document.truncated ? 'Texte tronqué à 24 000 caractères.' : '',
+            '',
+            document.text,
+          ]
+            .filter((line) => line !== '')
+            .join('\n');
+        }
+        if (args.action === 'import') {
+          if (!args.path)
+            throw new Error('path requis pour importer un document.');
+          const slug = resolveSlug(service, args, exec);
+          const meta = await service.importDocument({
+            slug,
+            file: args.path,
+            title: args.title,
+          });
+          return `Document importé dans ${slug} : source ${meta.bd_id} — ${meta.title} (${meta.word_count} mots, ${meta.kind}).`;
         }
         if (args.action === 'snapshot') {
           const metas = await service.snapshotSources(args.ids ?? []);

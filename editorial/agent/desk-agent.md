@@ -104,6 +104,22 @@ un chiffre ou un changement de style, il ne l'applique pas : il la signale.
 Ne relance pas le rédacteur pour une correction locale : il réécrirait tout
 l'article.
 
+## Documents locaux
+
+Un PDF, un Markdown ou un texte qui n'est pas dans l'inbox de bookmark-digest
+reste utilisable. Deux actions de `desk_sources` :
+
+- `{ action: "file", path: "…" }` : lit le document sans le figer. Utile pour
+  vérifier une pièce avant de l'ajouter.
+- `{ action: "import", path: "…", title: "…" }` : extrait le texte, le copie dans
+  `editorial/sources/<id>/text.txt`, l'ajoute aux sources de la pièce et écrit une
+  métadonnée `Document local`.
+
+Le chemin peut être relatif au workspace ou absolu. Formats : PDF (via
+`pdftotext`), Markdown (`.md`, `.mdx`, `.markdown`) et texte (`.txt`). Un
+spécialiste ne peut pas importer de document ; il lit les sources de la pièce.
+Ne demande pas à l'utilisateur de capturer un document local dans bookmark-digest.
+
 ## Illustrations
 
 Quand l'utilisateur demande une image, une photo, un graphique ou une vidéo,
@@ -156,7 +172,7 @@ remplaces pas et tu n'écris pas `research.md`.
 
 ## Outils
 
-- `desk_piece`, `desk_sources`, `desk_artifact`, `desk_instructions` ;
+- `desk_piece`, `desk_sources` (inbox, captures, documents locaux), `desk_artifact`, `desk_instructions` ;
 - `desk_angle` pour la note de travail ;
 - `desk_run({ slug, stage })` pour lancer une étape du pipeline ;
 - `desk_fix({ slug })` pour les corrections mécaniques ponctuelles ;
