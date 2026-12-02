@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Graphique : sorties du chômage en France, probabilités annuelles de passer vers l'emploi, de 35,6 % en 2016 à 41,3 % en 2025, et vers l'inactivité, de 21,3 % à 21,7 %, avec un pic vers l'inactivité à 29,1 % en 2020.">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+      <text x="40.0" y="44.0" font-size="20" fill="#374151">Sorties du chômage : vers l’emploi ou vers l’inactivité, France</text>
+      <text x="40.0" y="68.0" font-size="14" fill="#6b7280">probabilités annuelles, en % des personnes au chômage l’année précédente, 2016-2025</text>
+      <line x1="120.0" y1="440.0" x2="800.0" y2="440.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="390.0" x2="800.0" y2="390.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="340.0" x2="800.0" y2="340.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="290.0" x2="800.0" y2="290.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="240.0" x2="800.0" y2="240.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="190.0" x2="800.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="140.0" x2="800.0" y2="140.0" stroke="#e5e7eb" stroke-width="1"/>
+      <line x1="120.0" y1="440.0" x2="800.0" y2="440.0" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="120.0" y1="140.0" x2="120.0" y2="440.0" stroke="#d1d5db" stroke-width="1"/>
+      <text x="104.0" y="445.0" font-size="15" fill="#6b7280" text-anchor="end">15</text>
+      <text x="104.0" y="395.0" font-size="15" fill="#6b7280" text-anchor="end">20</text>
+      <text x="104.0" y="345.0" font-size="15" fill="#6b7280" text-anchor="end">25</text>
+      <text x="104.0" y="295.0" font-size="15" fill="#6b7280" text-anchor="end">30</text>
+      <text x="104.0" y="245.0" font-size="15" fill="#6b7280" text-anchor="end">35</text>
+      <text x="104.0" y="195.0" font-size="15" fill="#6b7280" text-anchor="end">40</text>
+      <text x="104.0" y="145.0" font-size="15" fill="#6b7280" text-anchor="end">45</text>
+      <text x="34" y="290" font-size="14" font-weight="600" fill="#374151" text-anchor="middle" transform="rotate(-90 34 290)">Probabilité de sortie du chômage (% des chômeurs)</text>
+      <text x="120.0" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2016</text>
+      <text x="195.6" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2017</text>
+      <text x="271.1" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2018</text>
+      <text x="346.7" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2019</text>
+      <text x="422.2" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2020</text>
+      <text x="497.8" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2021</text>
+      <text x="573.3" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2022</text>
+      <text x="648.9" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2023</text>
+      <text x="724.4" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2024</text>
+      <text x="800.0" y="470.0" font-size="15" fill="#374151" text-anchor="middle">2025</text>
+      <polyline points="120.0,233.7 195.6,231.8 271.1,217.9 346.7,229.0 422.2,256.1" fill="none" stroke="#2f4a6d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="120.0" cy="233.7" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="195.6" cy="231.8" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="271.1" cy="217.9" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="346.7" cy="229.0" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="422.2" cy="256.1" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="573.3,166.5 648.9,180.4 724.4,176.8 800.0,177.0" fill="none" stroke="#2f4a6d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="573.3" cy="166.5" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="648.9" cy="180.4" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="724.4" cy="176.8" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="800.0" cy="177.0" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="120.0,377.2 195.6,352.6 271.1,374.1 346.7,349.2 422.2,298.7" fill="none" stroke="#a6503c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="120.0" cy="377.2" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="195.6" cy="352.6" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="271.1" cy="374.1" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="346.7" cy="349.2" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="422.2" cy="298.7" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="573.3,369.0 648.9,336.2 724.4,358.9 800.0,373.0" fill="none" stroke="#a6503c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="573.3" cy="369.0" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="648.9" cy="336.2" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="724.4" cy="358.9" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="800.0" cy="373.0" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="434.2" y="289.0" font-size="13" fill="#a6503c" font-weight="600">29,1</text>
+      <text x="410.2" y="278.0" font-size="13" fill="#2f4a6d" font-weight="600" text-anchor="end">33,4</text>
+      <text x="800.0" y="163.0" font-size="13" fill="#2f4a6d" font-weight="600" text-anchor="end">41,3</text>
+      <text x="800.0" y="397.0" font-size="13" fill="#a6503c" font-weight="600" text-anchor="end">21,7</text>
+      <line x1="120.0" y1="510.0" x2="158.0" y2="510.0" stroke="#2f4a6d" stroke-width="2.2"/>
+      <circle cx="139" cy="510" r="3.6" fill="#2f4a6d" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="170.0" y="515.0" font-size="14" fill="#374151">UE : chômage → emploi</text>
+      <line x1="400.0" y1="510.0" x2="438.0" y2="510.0" stroke="#a6503c" stroke-width="2.2"/>
+      <circle cx="419" cy="510" r="3.6" fill="#a6503c" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="450.0" y="515.0" font-size="14" fill="#374151">UN : chômage → inactivité</text>
+      <text x="40.0" y="532.0" font-size="12" fill="#9ca3af">Champ : France, personnes de 15 à 64 ans. 2021 : non disponible. Eurostat signale des définitions modifiées à partir de 2022 et une rupture de série en 2024.</text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+---
+title: "Les flux du marché du travail"
+description: "Embauches, fins de contrat et transitions entre emploi, chômage et inactivité révèlent les mouvements derrière les chiffres français."
+pubDate: 2026-12-02
+author: Benoît Huron
+image:
+  src: ../../assets/labor-flux.png
+  alt: "Des personnes marchent dans un couloir de bureaux vitré, entre des postes de travail à gauche et des salles vitrées à droite, dans une lumière rasante."
+draft: false
+tags:
+  - Économie
+  - France
+---
+
+import Figure from "../../components/Figure.astro";
+import transitionsEuUe from "../../assets/eurostat-transitions-eu-ue-france-2016-2025.svg";
+import sortiesChomage from "../../assets/eurostat-sorties-chomage-france-2016-2025.svg";
+import matriceTransitions from "../../assets/insee-matrice-transitions-france-2025.svg";
+
+En France, 25,9 millions d’embauches ont été enregistrées en 2025 dans le secteur privé couvert par les [données de la Dares](https://dares.travail-emploi.gouv.fr/donnees/les-mouvements-de-main-doeuvre). Presque autant de contrats ont pris fin. Derrière les chiffres de l’emploi et du chômage, le marché du travail est traversé de mouvements dont le solde ne donne qu’une mesure partielle.
+
+Le taux de chômage indique la part de la population active sans emploi et en recherche d’emploi. Sa variation résulte des personnes qui entrent au chômage et de celles qui en sortent. Un taux stable peut donc accompagner aussi bien de nombreux passages entre emploi et chômage qu’une situation où les mêmes personnes restent longtemps sans travail.
+
+Pour observer ces passages, on suit les personnes entre deux dates et on distingue trois situations : l’emploi, le chômage et l’inactivité. L’inactivité regroupe les personnes qui ne sont ni en emploi ni au chômage au sens statistique ; elle comprend notamment des étudiants, des retraités et des personnes qui souhaitent travailler sans remplir tous les critères du chômage.
+
+Chacune peut rester dans sa situation initiale ou rejoindre l’une des deux autres. Il existe ainsi neuf combinaisons. L’économiste [William Mitchell](https://billmitchell.org/blog/?p=63517) les désigne par deux lettres : E pour emploi, U pour chômage et N pour inactivité. UE décrit le passage du chômage à l’emploi, EU le trajet inverse et UN le passage du chômage à l’inactivité. EE rassemble toutes les personnes en emploi aux deux dates, y compris celles qui ont changé d’employeur entre-temps.
+
+Pour comparer ces mouvements, on rapporte chaque flux à l’effectif présent dans la situation de départ. La probabilité UE indique la part des personnes initialement au chômage qui occupent un emploi à la date suivante. EU rapporte les passages de l’emploi au chômage aux personnes initialement en emploi.
+
+$$
+p_{ij} = \frac{F_{ij}}{S_{i}}
+$$
+
+*Lecture : $p_{ij}$ est la probabilité de passer de l’état $i$ à l’état $j$ entre deux dates, $F_{ij}$ le flux observé et $S_{i}$ le stock de départ dans l’état $i$.*
+
+En France, parmi les personnes de 15 à 64 ans au chômage, [26,8 % étaient en emploi trois mois plus tard](https://www.insee.fr/fr/statistiques/8733065), en moyenne sur les transitions trimestrielles observées en 2025. Une proportion de 51,5 % restait au chômage et 21,7 % était devenue inactive. Parmi les personnes initialement en emploi, 95,9 % occupaient toujours un emploi, 1,9 % étaient au chômage et 2,2 % inactives.
+
+<Figure
+  src={matriceTransitions}
+  alt="Matrice de neuf cases des transitions trimestrielles en France en 2025 : 95,9 % des personnes en emploi le restent, 1,9 % passent au chômage et 2,2 % à l’inactivité ; 26,8 % des chômeurs retrouvent un emploi, 51,5 % restent au chômage et 21,7 % deviennent inactifs ; 5,5 % des inactifs trouvent un emploi, 6,2 % passent au chômage et 88,3 % restent inactifs."
+  caption="Le chômage est l’état le moins stable : un chômeur sur deux y reste d’un trimestre à l’autre, un sur quatre retrouve un emploi."
+  source="Données : Insee, enquêtes Emploi 2024 et 2025 (transitions trimestrielles)"
+  sourceUrl="https://www.insee.fr/fr/statistiques/8733065"
+/>
+
+La nature de l’emploi compte. Sur le même horizon, 8,2 % des personnes en emploi à durée limitée se retrouvaient au chômage, contre 0,9 % de celles en emploi à durée indéterminée. La première catégorie comprend les CDD, les missions d’intérim et certains contrats en alternance. Une forte probabilité de retrouver du travail peut ainsi coexister avec des retours fréquents au chômage.
+
+## Les sorties du chômage
+
+Les [séries annuelles d’Eurostat](https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table?lang=en) permettent de suivre ces transitions dans le temps. En France, la probabilité de passer du chômage à l’emploi atteint 41,3 % en 2025, après 41,0 % en 2023 et 41,3 % en 2024. Elle était de 42,3 % en 2022. La transition inverse, de l’emploi vers le chômage, représente 2,9 % en 2025, contre 2,4 % en 2022.
+
+<Figure
+  src={transitionsEuUe}
+  alt="Graphique à deux axes : la probabilité de passer du chômage à l’emploi en France monte de 35,6 % en 2016 à 41,3 % en 2025, avec un creux à 33,4 % en 2020 ; celle de passer de l’emploi au chômage varie entre 2,4 % et 3,1 %. Les repères trimestriels de 2025 sont de 26,8 % et 1,9 %. Année 2021 non disponible."
+  caption="La probabilité de retrouver un emploi a gagné 5,7 points depuis 2016, quand le risque de perdre le sien variait autour de 3 % ; les repères de l’Insee portent sur trois mois."
+  source="Données : Eurostat, lfsi_long_a (2016-2025) et Insee, enquête Emploi 2025"
+  sourceUrl="https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table?lang=en"
+/>
+
+L’autre issue pour une personne au chômage est l’inactivité. En 2025, la probabilité UN atteint 21,7 %, contre 41,3 % pour UE. La sortie des statistiques du chômage peut accompagner une prise d’emploi, mais aussi une sortie de la population active. La distinction importe pour apprécier une baisse du chômage.
+
+<Figure
+  src={sortiesChomage}
+  alt="Graphique : en France, la probabilité de retrouver un emploi depuis le chômage monte de 35,6 % en 2016 à 41,3 % en 2025, tandis que celle de rejoindre l’inactivité reste entre 21,3 % et 25,4 %, avec un pic à 29,1 % en 2020. Année 2021 non disponible."
+  caption="En 2025, 41,3 % des chômeurs retrouvent un emploi un an plus tard et 21,7 % rejoignent l’inactivité : l’écart entre ces deux issues s’est élargi de cinq points depuis 2016."
+  source="Données : Eurostat, lfsi_long_a, France (2016-2025)"
+  sourceUrl="https://ec.europa.eu/eurostat/databrowser/view/lfsi_long_a/default/table?lang=en"
+/>
+
+La France se situe au-dessus de la moyenne de l’Union européenne pour le passage annuel du chômage à l’emploi : 41,3 % contre 36,3 % en 2025. La probabilité calculée de passer de l’emploi au chômage est également plus élevée, à 2,9 % contre 1,9 %. L’Allemagne présente respectivement 44,4 % et 1,6 %, l’Espagne 38,8 % et 3,3 %.
+
+## Des contrats nombreux, moins de CDI
+
+Les contrats offrent une autre vue des mouvements. Les données de la Dares couvrent les établissements privés de France métropolitaine, hors agriculture, missions d’intérim et particuliers employeurs. Elles comptent des contrats : une même personne peut apparaître plusieurs fois en enchaînant les embauches.
+
+Les 25,9 millions d’embauches de 2025 constituent le niveau le plus élevé de la série couvrant l’ensemble des établissements ; 25,96 millions de contrats ont pris fin. Au deuxième trimestre 2026, 6,60 millions d’embauches ont été enregistrées, le plus haut niveau du fichier trimestriel. La Dares a toutefois changé de source en 2015, en passant aux déclarations sociales nominatives.
+
+La composition de ces embauches évolue. Les entrées en CDI passent de 4,58 millions en 2022 à 3,99 millions en 2025, soit une baisse de 12,7 %. Dans le même temps, la part des CDD dans l’ensemble des embauches monte de 82,2 % à 84,6 %. Parmi les CDD arrivés à leur terme en 2025, 84,5 % avaient duré moins d’un mois. Leur succession peut multiplier les mouvements enregistrés sans offrir autant de trajectoires vers un emploi durable.
+
+Les démissions reculent elles aussi, de 2,17 millions en 2023 à 1,88 million en 2025, soit 13,6 % de moins. Elles peuvent accompagner un changement d’emploi, même si toutes ne débouchent pas sur une embauche ailleurs. La [mobilité entre employeurs mesurée par l’Insee](https://www.insee.fr/fr/statistiques/8595894) donne une indication complémentaire : en 2024, 15,9 % des salariés du privé ont quitté leur employeur, soit 2,4 points de moins qu’en 2023.
+
+Changer d’employeur peut permettre d’accéder à un poste mieux rémunéré. Au Royaume-Uni, [56 % des passages d’un emploi à l’autre](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/newinsightsonlabourmarketdynamicsfromuklinkedemployeremployeedataleed/2026) conduisaient vers une entreprise dont la rémunération hebdomadaire moyenne était supérieure à celle de l’entreprise quittée. La baisse de ces passages réduit le nombre de ces occasions, même si la moyenne salariale de l’entreprise ne décrit pas à elle seule le gain de chaque salarié.
+
+L’économiste Arthur Okun associait une économie de haute pression, où la demande de travail est soutenue, à une mobilité ascendante. Dans ses [travaux sur les États-Unis](https://www.brookings.edu/articles/upward-mobility-in-a-high-pressure-economy/), des travailleurs quittaient des secteurs moins rémunérateurs pour d’autres mieux payés, tandis que les emplois libérés s’ouvraient notamment à des jeunes. Mitchell reprend cette idée pour examiner les coûts d’une économie maintenue à basse pression.
+
+La France présente une combinaison particulière : les contrats courts alimentent des flux élevés, tandis que les embauches en CDI et les changements d’employeur reculent. Ces indicateurs suggèrent des possibilités de promotion plus contraintes. Pour l’économie française, les coûts d’une économie à basse pression se voient ainsi moins dans le volume des flux que dans la qualité et la durée des contrats proposés.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="Matrice 3 par 3 des probabilités de transition en France en 2025 : emploi vers emploi 95,9 %, vers chômage 1,9 %, vers inactivité 2,2 % ; chômage vers emploi 26,8 %, vers chômage 51,5 %, vers inactivité 21,7 % ; inactivité vers emploi 5,5 %, vers chômage 6,2 %, vers inactivité 88,3 %.">
+  <rect width="960" height="620" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+      <text x="40.0" y="44.0" font-size="20" fill="#374151">Matrice des transitions entre emploi, chômage et inactivité, France, 2025</text>
+      <text x="40.0" y="68.0" font-size="14" fill="#6b7280">probabilité de changer d’état entre le trimestre t et le trimestre t + 1, en % — moyenne T4 2024 - T3 2025</text>
+      <text x="546.0" y="118.0" font-size="14" fill="#374151" font-weight="600" text-anchor="middle">Situation au trimestre t + 1</text>
+      <text x="36" y="262.0" font-size="14" font-weight="600" fill="#374151" text-anchor="middle" transform="rotate(-90 36 262.0)">Situation au trimestre t</text>
+      <text x="336.0" y="142.0" font-size="15" fill="#374151" font-weight="600" text-anchor="middle">Emploi (E)</text>
+      <text x="546.0" y="142.0" font-size="15" fill="#374151" font-weight="600" text-anchor="middle">Chômage (U)</text>
+      <text x="756.0" y="142.0" font-size="15" fill="#374151" font-weight="600" text-anchor="middle">Inactivité (N)</text>
+      <text x="218.0" y="215.0" font-size="15" fill="#374151" font-weight="600" text-anchor="end">Emploi (E)</text>
+      <rect x="236.0" y="150.0" width="200.0" height="118.0" rx="6" fill="#375172"/>
+      <text x="336.0" y="219.0" font-size="26" fill="#ffffff" font-weight="600" text-anchor="middle">95,9 %</text>
+      <rect x="446.0" y="150.0" width="200.0" height="118.0" rx="6" fill="#f9fafb"/>
+      <text x="546.0" y="219.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">1,9 %</text>
+      <rect x="656.0" y="150.0" width="200.0" height="118.0" rx="6" fill="#f8f9fa"/>
+      <text x="756.0" y="219.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">2,2 %</text>
+      <text x="218.0" y="343.0" font-size="15" fill="#374151" font-weight="600" text-anchor="end">Chômage (U)</text>
+      <rect x="236.0" y="278.0" width="200.0" height="118.0" rx="6" fill="#bfc8d2"/>
+      <text x="336.0" y="347.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">26,8 %</text>
+      <rect x="446.0" y="278.0" width="200.0" height="118.0" rx="6" fill="#8d9baf"/>
+      <text x="546.0" y="347.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">51,5 %</text>
+      <rect x="656.0" y="278.0" width="200.0" height="118.0" rx="6" fill="#cad1da"/>
+      <text x="756.0" y="347.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">21,7 %</text>
+      <text x="218.0" y="471.0" font-size="15" fill="#374151" font-weight="600" text-anchor="end">Inactivité (N)</text>
+      <rect x="236.0" y="406.0" width="200.0" height="118.0" rx="6" fill="#f0f2f4"/>
+      <text x="336.0" y="475.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">5,5 %</text>
+      <rect x="446.0" y="406.0" width="200.0" height="118.0" rx="6" fill="#eef0f3"/>
+      <text x="546.0" y="475.0" font-size="26" fill="#111827" font-weight="600" text-anchor="middle">6,2 %</text>
+      <rect x="656.0" y="406.0" width="200.0" height="118.0" rx="6" fill="#455d7c"/>
+      <text x="756.0" y="475.0" font-size="26" fill="#ffffff" font-weight="600" text-anchor="middle">88,3 %</text>
+      <text x="40.0" y="560.0" font-size="12" fill="#9ca3af">Lecture : 26,8 % des chômeurs de t occupent un emploi en t + 1, 51,5 % restent au chômage, 21,7 % rejoignent l’inactivité ; chaque ligne totalise 100 %.</text>
+      <text x="40.0" y="582.0" font-size="12" fill="#9ca3af">Champ : France, personnes de 15 à 64 ans en logement ordinaire. Source : Insee, enquêtes Emploi 2024 et 2025.</text>
+  </g>
+</svg>
