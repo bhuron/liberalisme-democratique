@@ -102,15 +102,8 @@ const visibleTags = tags.slice(0, maxTags);
 								>
 									{tag}
 								</span>
-								<span
-									class:list={[
-										"shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
-										isActive
-											? "border-[#15171a] bg-[#15171a] text-white"
-											: "border-[#e6e6e6] text-[#666666] group-hover:border-[#15171a] group-hover:text-[#15171a]",
-									]}
-								>
-									{count} {count === 1 ? "article" : "articles"}
+								<span class="shrink-0 text-xs tabular-nums text-[#999999] group-hover:text-[#15171a] transition-colors">
+									{count}
 								</span>
 							</a>
 						</li>

@@ -81,14 +81,24 @@ const {
 					)}
 
 					{tags && tags.length > 0 && (
-						<div class="flex flex-wrap gap-2 mb-8">
-							{tags.map((tag) => (
-								<a
-									href={`/blog/tag/${encodeURIComponent(tag)}/`}
-									class="inline-block rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#555555] no-underline hover:border-[#15171a] hover:bg-[#15171a] hover:text-white transition-colors"
-								>
-									{tag}
-								</a>
+						<div class="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+							<span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">
+								Sujets
+							</span>
+							{tags.map((tag, index) => (
+								<>
+									{index > 0 && (
+										<span aria-hidden="true" class="text-[#cccccc]">
+											·
+										</span>
+									)}
+									<a
+										href={`/blog/tag/${encodeURIComponent(tag)}/`}
+										class="tag-link text-sm"
+									>
+										{tag}
+									</a>
+								</>
 							))}
 						</div>
 					)}
@@ -133,7 +143,7 @@ const {
 				aria-label="Navigation entre les articles"
 				class="mt-14 pt-8 border-t border-[#e6e6e6]"
 			>
-				<div class="grid grid-cols-[1fr_auto_1fr] items-center sm:items-start gap-3 sm:gap-6">
+				<div class="grid grid-cols-2 items-center sm:items-start gap-3 sm:gap-6">
 					<!-- Précédent -->
 					<div class="min-w-0 flex justify-start">
 						{prevPost && (
@@ -152,18 +162,6 @@ const {
 							</a>
 						)}
 					</div>
-
-					<!-- Share -->
-					<div class="flex justify-center pt-0.5">
-						<button
-							id="share-article-btn"
-							type="button"
-							class="inline-flex items-center gap-1.5 rounded-full border border-[#e6e6e6] bg-white px-4 py-1.5 text-xs font-medium text-[#15171a] hover:border-[#15171a] hover:bg-[#f6f6f6] transition-colors cursor-pointer"
-						>
-							<span id="share-article-label">Partager</span>
-						</button>
-					</div>
-
 					<!-- Suivant -->
 					<div class="min-w-0 flex justify-end text-right">
 						{nextPost && (
@@ -238,11 +236,16 @@ const {
 											</h3>
 
 											{sharedTags && sharedTags.length > 0 && (
-												<div class="mt-auto flex flex-wrap gap-1.5">
-													{sharedTags.slice(0, 2).map((tag) => (
-														<span class="text-[11px] px-2.5 py-0.5 rounded-full border border-[#e6e6e6] text-[#666666] font-medium">
-															{tag}
-														</span>
+												<div class="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-wider text-[#666666]">
+													{sharedTags.slice(0, 2).map((tag, index) => (
+														<>
+															{index > 0 && (
+																<span aria-hidden="true" class="text-[#cccccc]">
+																	·
+																</span>
+															)}
+															<span>{tag}</span>
+														</>
 													))}
 												</div>
 											)}
@@ -257,36 +260,5 @@ const {
 		</main>
 
 		<Footer />
-
-		<script>
-			const shareBtn = document.getElementById("share-article-btn");
-			const shareLabel = document.getElementById("share-article-label");
-
-			shareBtn?.addEventListener("click", async () => {
-				const url = window.location.href;
-				const title = document.title;
-
-				if (navigator.share) {
-					try {
-						await navigator.share({ title, url });
-						return;
-					} catch {
-						// Ignore cancellation and fall back to copy if needed
-					}
-				}
-
-				try {
-					await navigator.clipboard.writeText(url);
-					if (shareLabel) {
-						shareLabel.textContent = "Lien copié";
-						window.setTimeout(() => {
-							shareLabel.textContent = "Partager";
-						}, 2000);
-					}
-				} catch {
-					// Clipboard unavailable
-				}
-			});
-		</script>
 	</body>
 </html>

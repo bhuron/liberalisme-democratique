@@ -38,18 +38,16 @@ const sortedTags = getSortedTags(posts);
 				</p>
 			</header>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+			<div class="max-w-2xl border-t border-[#e6e6e6] divide-y divide-[#e6e6e6]">
 				{sortedTags.map(({ tag, count }) => (
 					<a
 						href={`/blog/tag/${encodeURIComponent(tag)}/`}
-						class="group flex items-center justify-between gap-4 rounded-lg border border-[#e6e6e6] bg-white px-5 py-4 no-underline hover:border-[#15171a] transition-colors"
+						class="group flex items-baseline justify-between gap-6 py-4 no-underline"
 					>
-						<span class="font-display text-lg font-bold text-[#15171a] group-hover:opacity-75 transition-opacity">
+						<span class="font-display text-lg font-bold text-[#15171a] group-hover:opacity-70 transition-opacity">
 							{tag}
 						</span>
-						<span class="shrink-0 rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#666666] group-hover:border-[#15171a] group-hover:text-[#15171a] transition-colors">
-							{count} {count === 1 ? "article" : "articles"}
-						</span>
+						<span class="text-xs tabular-nums text-[#999999]">{count}</span>
 					</a>
 				))}
 			</div>

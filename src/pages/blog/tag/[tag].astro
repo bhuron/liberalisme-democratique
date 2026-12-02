@@ -106,19 +106,27 @@ const posts = allPosts.filter((post) => post.data.tags?.includes(tag));
 														<FormattedDate date={post.data.pubDate} short />
 													</span>
 													{post.data.tags && post.data.tags.length > 0 && (
-														<div class="flex flex-wrap gap-1.5">
-															{post.data.tags.map((itemTag) => (
-																<a
-																	href={`/blog/tag/${encodeURIComponent(itemTag)}/`}
-																	class:list={[
-																		"rounded-full border px-2 py-0.5 text-[11px] font-medium no-underline transition-colors",
-																		itemTag === tag
-																			? "border-[#15171a] bg-[#15171a] text-white"
-																			: "border-[#e6e6e6] text-[#666666] hover:border-[#15171a] hover:text-[#15171a]",
-																	]}
-																>
-																	{itemTag}
-																</a>
+														<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+															{post.data.tags.map((itemTag, index) => (
+																<>
+																	{index > 0 && (
+																		<span
+																			aria-hidden="true"
+																			class="text-[#cccccc]"
+																		>
+																			·
+																		</span>
+																	)}
+																	<a
+																		href={`/blog/tag/${encodeURIComponent(itemTag)}/`}
+																		class:list={[
+																			"tag-link text-[11px] uppercase tracking-wider",
+																			itemTag === tag ? "text-[#15171a]" : "",
+																		]}
+																	>
+																		{itemTag}
+																	</a>
+																</>
 															))}
 														</div>
 													)}

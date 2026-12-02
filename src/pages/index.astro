@@ -51,14 +51,21 @@ const sortedTags = getSortedTags(publishedPosts);
 					</a>
 
 					{featuredPost.data.tags && featuredPost.data.tags.length > 0 && (
-						<div class="flex flex-wrap gap-2">
-							{featuredPost.data.tags.map((tag) => (
-								<a
-									href={`/blog/tag/${encodeURIComponent(tag)}/`}
-									class="inline-block rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#555555] no-underline hover:border-[#15171a] hover:text-[#15171a] transition-colors"
-								>
-									{tag}
-								</a>
+						<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+							{featuredPost.data.tags.map((tag, index) => (
+								<>
+									{index > 0 && (
+										<span aria-hidden="true" class="text-[#cccccc]">
+											·
+										</span>
+									)}
+									<a
+										href={`/blog/tag/${encodeURIComponent(tag)}/`}
+										class="tag-link text-sm"
+									>
+										{tag}
+									</a>
+								</>
 							))}
 						</div>
 					)}
