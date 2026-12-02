@@ -59,12 +59,13 @@ const ogImageUrl = new URL(optimizedImage.src, Astro.site);
 />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Google Fonts - optimized subset with only necessary weights -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Self-hosted fonts -->
 <link
-	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
-	rel="stylesheet"
+	rel="preload"
+	href="/fonts/InterVariable.woff2"
+	as="font"
+	type="font/woff2"
+	crossorigin
 />
 
 <!-- Canonical URL -->
