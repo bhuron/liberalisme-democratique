@@ -107,7 +107,8 @@ desk_sources({ action: "import", path: "docs/note.md", title: "Note" })
 
 `file` lit le document sans le figer ; `import` extrait le texte, le copie dans
 `editorial/sources/<id>/`, l'ajoute aux sources de la pièce et le rend visible
-aux spécialistes. Formats : PDF (via `pdftotext`), Markdown et texte.
+aux spécialistes. Formats : PDF (via `pdftotext`), XLSX/XLS/ODS (via
+LibreOffice, une section CSV par feuille), Markdown et texte.
 
 ## Publication
 

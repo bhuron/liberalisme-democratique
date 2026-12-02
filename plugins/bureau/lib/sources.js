@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { assessCoverage } from './coverage.js';
 import {
@@ -39,9 +41,71 @@ export function readSourceText(root, id) {
   return readText(path.join(sourceDir(root, id), 'text.txt'), null);
 }
 
+/** Convert every sheet of an XLSX/XLS/ODS workbook to a named CSV section. */
+function extractWorkbook(file) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'desk-xlsx-'));
+  const profile = path.join(directory, 'profile');
+  const output = path.join(directory, 'out');
+  fs.mkdirSync(profile, { recursive: true });
+  fs.mkdirSync(output, { recursive: true });
+  const filter =
+    'csv:Text - txt - csv (StarCalc):44,34,76,1,,0,false,true,false,false,false,-1';
+  const binary = process.env.LIBREOFFICE_BIN || 'libreoffice';
+
+  try {
+    const result = spawnSync(
+      binary,
+      [
+        `-env:UserInstallation=${pathToFileURL(profile).href}`,
+        '--headless',
+        '--convert-to',
+        filter,
+        '--outdir',
+        output,
+        file,
+      ],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 120000 },
+    );
+    if (result.error) {
+      throw new Error(
+        "Lecture du classeur impossible : LibreOffice est introuvable ou n'a pas pu démarrer.",
+      );
+    }
+    if (result.status !== 0) {
+      const detail = `${result.stderr ?? ''}${result.stdout ?? ''}`.trim();
+      throw new Error(
+        `Lecture du classeur impossible (LibreOffice, code ${result.status})${detail ? ` : ${detail.slice(0, 400)}` : '.'}`,
+      );
+    }
+
+    const base = path.basename(file, path.extname(file));
+    const files = fs
+      .readdirSync(output)
+      .filter((entry) => entry.toLowerCase().endsWith('.csv'))
+      .sort();
+    if (!files.length) {
+      throw new Error(
+        `Le classeur « ${path.basename(file)} » ne contient aucune feuille exploitable.`,
+      );
+    }
+    const sections = files.map((entry) => {
+      const stem = path.basename(entry, '.csv');
+      const sheet = stem.startsWith(`${base}-`)
+        ? stem.slice(base.length + 1)
+        : stem || 'Feuille 1';
+      const content = fs.readFileSync(path.join(output, entry), 'utf8').trim();
+      return `## Feuille : ${sheet}\n\n${content}`;
+    });
+    return sections.filter((section) => section.trim()).join('\n\n');
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+}
+
 /**
- * Extract text from a local PDF, Markdown or text document.
- * PDF uses pdftotext; Markdown/text are read as-is.
+ * Extract text from a local PDF, spreadsheet, Markdown or text document.
+ * PDF uses pdftotext; XLSX/XLS/ODS use LibreOffice (one CSV section per sheet);
+ * Markdown/text are read as-is.
  */
 export function extractDocument(file) {
   const absolute = path.resolve(file);
@@ -70,12 +134,15 @@ export function extractDocument(file) {
     }
     text = result.stdout;
     kind = 'pdf';
+  } else if (['.xlsx', '.xls', '.ods'].includes(extension)) {
+    text = extractWorkbook(absolute);
+    kind = extension.slice(1);
   } else if (['.md', '.mdx', '.markdown', '.txt'].includes(extension)) {
     text = fs.readFileSync(absolute, 'utf8');
     kind = extension.slice(1);
   } else {
     throw new Error(
-      `Format non pris en charge : ${extension || 'sans extension'} (PDF, Markdown ou texte).`,
+      `Format non pris en charge : ${extension || 'sans extension'} (PDF, XLSX/XLS/ODS, Markdown ou texte).`,
     );
   }
 

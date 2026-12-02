@@ -189,7 +189,7 @@ export function registerTools(ctx, service, defineTool) {
     defineTool({
       name: 'desk_sources',
       description:
-        'Sources : inbox de bookmark-digest, captures figées, ou documents locaux (PDF, Markdown, texte). Le desk fige une capture ou importe un document local dans la pièce ; il ne relit pas la base pour une source déjà figée.',
+        'Sources : inbox de bookmark-digest, captures figées, ou documents locaux (PDF, XLSX/XLS/ODS, Markdown, texte). Le desk fige une capture ou importe un document local dans la pièce ; il ne relit pas la base pour une source déjà figée.',
       parameters: {
         action: {
           type: 'string',

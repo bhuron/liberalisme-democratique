@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -598,6 +599,44 @@ test('the illustrator inserts a visual in place and writes a report', async () =
     true,
   );
 });
+
+const hasLibreOffice =
+  spawnSync('libreoffice', ['--version'], { encoding: 'utf8' }).status === 0;
+
+test(
+  'a local xlsx workbook becomes a multi-sheet desk source',
+  { skip: !hasLibreOffice },
+  () => {
+    const root = makeWorkspace();
+    const csv = path.join(root, 'donnees.csv');
+    write(csv, 'annee,valeur\n2020,10\n2021,20\n');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'xlsx-test-'));
+    const converted = spawnSync(
+      'libreoffice',
+      [
+        `-env:UserInstallation=file://${profile}`,
+        '--headless',
+        '--convert-to',
+        'xlsx',
+        '--outdir',
+        root,
+        csv,
+      ],
+      { encoding: 'utf8', timeout: 120000 },
+    );
+    fs.rmSync(profile, { recursive: true, force: true });
+    assert.equal(converted.status, 0);
+
+    const meta = createLocalSource(root, {
+      file: path.join(root, 'donnees.xlsx'),
+    });
+    assert.equal(meta.kind, 'xlsx');
+    const text = readSourceText(root, meta.bd_id);
+    assert.match(text, /## Feuille/);
+    assert.match(text, /annee,valeur/);
+    assert.match(text, /2021,20/);
+  },
+);
 
 test('a local markdown document becomes a desk source', () => {
   const root = makeWorkspace();

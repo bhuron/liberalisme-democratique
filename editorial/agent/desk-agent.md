@@ -116,8 +116,9 @@ reste utilisable. Deux actions de `desk_sources` :
   métadonnée `Document local`.
 
 Le chemin peut être relatif au workspace ou absolu. Formats : PDF (via
-`pdftotext`), Markdown (`.md`, `.mdx`, `.markdown`) et texte (`.txt`). Un
-spécialiste ne peut pas importer de document ; il lit les sources de la pièce.
+`pdftotext`), classeurs XLSX/XLS/ODS (via LibreOffice, une section CSV par
+feuille), Markdown (`.md`, `.mdx`, `.markdown`) et texte (`.txt`). Un spécialiste
+ne peut pas importer de document ; il lit les sources de la pièce.
 Ne demande pas à l'utilisateur de capturer un document local dans bookmark-digest.
 
 ## Illustrations
