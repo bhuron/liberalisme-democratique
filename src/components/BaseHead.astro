@@ -4,7 +4,7 @@
 import "../styles/global.css";
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-import FallbackImage from "../assets/blog-placeholder-1.jpg";
+import FallbackImage from "../assets/og-default.jpg";
 import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 
 interface Props {
@@ -25,7 +25,7 @@ const {
 	title,
 	description,
 	image = FallbackImage,
-	imageAlt = SITE_TITLE,
+	imageAlt = `${SITE_TITLE} — Perspectives politiques et sociales`,
 	type = "website",
 	publishedTime,
 	modifiedTime,
@@ -38,7 +38,7 @@ const optimizedImage = await getImage({
 	src: image,
 	width: 1200,
 	height: 630,
-	format: "webp",
+	format: "jpeg",
 });
 const ogImageUrl = new URL(optimizedImage.src, Astro.site);
 ---
