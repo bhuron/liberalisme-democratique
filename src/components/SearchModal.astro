@@ -29,7 +29,7 @@ const topTags = getSortedTags(posts).slice(0, 8);
 			autocomplete="off"
 			spellcheck="false"
 			placeholder="Rechercher un article, un sujet, un mot-clé…"
-			class="w-full border-0 bg-transparent text-base text-[#15171a] placeholder-[#999999] focus:outline-none"
+			class="w-full border-0 bg-transparent text-base text-[#15171a] placeholder-[#666666] focus:outline-none"
 		/>
 		<button
 			id="close-search"
@@ -62,7 +62,7 @@ const topTags = getSortedTags(posts).slice(0, 8);
 						class="tag-link inline-flex items-baseline gap-1.5 text-[11px]"
 					>
 						<span>{tag}</span>
-						<span class="text-xs tabular-nums text-[#999999]">{count}</span>
+						<span class="text-xs tabular-nums text-[#666666]">{count}</span>
 					</a>
 				))}
 			</div>
