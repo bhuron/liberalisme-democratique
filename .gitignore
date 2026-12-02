@@ -49,3 +49,26 @@ editorial/style/corpus/
 
 # Local scratch files
 .tmp-*
+
+# Local desk data — not part of the public site. A local archive lives in backup/.
+editorial/pieces/
+editorial/archive/
+editorial/sources/
+editorial/europe-coming-apart.md
+
+# Local drafts, not published
+src/content/blog/evolutions-et-perspectives-du-commerce-russo-chinois.mdx
+src/content/blog/russias-eastward-pivot-gains-steam-as-putin-confirms-new-china-railway.mdx
+src/content/blog/succes-et-perspectives-des-relations-commerciales-entre-la-russie-et-la-chine.mdx
+
+# Local unused assets
+src/assets/china-debt.png
+src/assets/chinese-cars.png
+src/assets/gisements-siberie-occidentale-usgs.png
+src/assets/harness-tokens.png
+src/assets/super-agent-lift-a.png
+src/assets/super-agent-lift-b.png
+
+# Local editor logs
+nvim.log
+src/content/blog/nvim.log
