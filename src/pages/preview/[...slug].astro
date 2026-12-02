@@ -3,9 +3,9 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
 
 // Aperçu local des brouillons : la route n'est générée qu'en développement.
-// Au build, getStaticPaths renvoie une liste vide et aucune page n'est publiée.
+// Au build de production, getStaticPaths renvoie une liste vide.
 export async function getStaticPaths() {
-	if (!import.meta.env.DEV) return [];
+	if (import.meta.env.MODE !== "development") return [];
 
 	const posts = await getCollection("blog");
 	return posts.map((post) => ({
