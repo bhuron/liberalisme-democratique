@@ -225,17 +225,13 @@
 /* Tags as quiet text links, not pills */
 .tag-link {
   color: var(--color-gray-600);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition:
-    color 0.15s ease,
-    text-decoration-color 0.15s ease;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .tag-link:hover {
   color: var(--color-ink);
-  text-decoration-color: var(--color-ink);
 }

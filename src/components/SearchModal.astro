@@ -59,7 +59,7 @@ const topTags = getSortedTags(posts).slice(0, 8);
 				{topTags.map(({ tag, count }) => (
 					<a
 						href={`/blog/tag/${encodeURIComponent(tag)}/`}
-						class="tag-link inline-flex items-baseline gap-1.5 text-sm"
+						class="tag-link inline-flex items-baseline gap-1.5 text-[11px]"
 					>
 						<span>{tag}</span>
 						<span class="text-xs tabular-nums text-[#999999]">{count}</span>
