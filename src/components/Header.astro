@@ -1,31 +1,176 @@
 ---
 import { SITE_TITLE } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
+import SearchModal from "./SearchModal.astro";
 ---
 
-<header class="bg-white/80 backdrop-blur-sm border-b border-gray-200/60 px-4 py-5 sm:px-6 md:px-8">
+<header class="bg-white border-b border-[#e6e6e6]">
 	<a
 		href="#main"
-		class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent focus:shadow-lg"
+		class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#15171a] focus:shadow-lg"
 	>
 		Aller au contenu
 	</a>
 	<nav
 		aria-label="Navigation principale"
-		class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4"
+		class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4"
 	>
-		<p class="m-0 text-xl sm:text-2xl font-display font-bold tracking-tight">
+		<p class="m-0 min-w-0 text-lg sm:text-xl font-display font-bold tracking-tight">
 			<a
 				href="/"
-				class="text-gray-900 no-underline hover:text-accent transition-colors duration-200"
+				class="block truncate text-[#15171a] no-underline hover:opacity-75 transition-opacity duration-150"
 			>
 				{SITE_TITLE}
 			</a>
 		</p>
-		<div class="internal-links flex items-center gap-1 sm:gap-2">
-			<HeaderLink href="/">Accueil</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">À propos</HeaderLink>
+
+		<div class="flex items-center gap-1 sm:gap-2 shrink-0">
+			<div class="hidden md:flex items-center gap-1 mr-2">
+				<HeaderLink href="/">Accueil</HeaderLink>
+				<HeaderLink href="/blog">Articles</HeaderLink>
+				<HeaderLink href="/blog/tags">Sujets</HeaderLink>
+				<HeaderLink href="/about">À propos</HeaderLink>
+			</div>
+
+			<button
+				type="button"
+				data-open-search
+				aria-label="Rechercher un article"
+				title="Rechercher (Ctrl+K)"
+				class="inline-flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-2 rounded-full border border-transparent sm:border-[#e6e6e6] text-sm font-medium text-[#666666] hover:border-[#cccccc] hover:text-[#15171a] transition-colors duration-150 cursor-pointer"
+			>
+				<svg
+					aria-hidden="true"
+					class="h-4 w-4 shrink-0"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<circle cx="11" cy="11" r="8" />
+					<path stroke-linecap="round" d="m21 21-4.35-4.35" />
+				</svg>
+				<span class="hidden sm:inline">Rechercher</span>
+			</button>
+
+			<a
+				href="/rss.xml"
+				aria-label="Flux RSS"
+				title="Flux RSS"
+				class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full text-[#666666] hover:bg-[#f6f6f6] hover:text-[#15171a] transition-colors duration-150"
+			>
+				<svg
+					aria-hidden="true"
+					class="h-4 w-4"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M4 11a9 9 0 0 1 9 9"
+					/>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M4 4a16 16 0 0 1 16 16"
+					/>
+					<circle cx="5" cy="19" r="1" fill="currentColor" />
+				</svg>
+			</a>
+
+			<button
+				id="mobile-menu-toggle"
+				type="button"
+				aria-label="Ouvrir le menu"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-[#15171a] hover:bg-[#f6f6f6] transition-colors"
+			>
+				<svg
+					id="mobile-menu-icon-open"
+					aria-hidden="true"
+					class="h-5 w-5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+				</svg>
+				<svg
+					id="mobile-menu-icon-close"
+					aria-hidden="true"
+					class="hidden h-5 w-5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+				</svg>
+			</button>
 		</div>
 	</nav>
+
+	<div
+		id="mobile-menu"
+		class="hidden md:hidden border-t border-[#e6e6e6] bg-white px-4 py-3"
+	>
+		<div class="flex flex-col space-y-1">
+			<a
+				href="/"
+				class="rounded-md px-3 py-2 text-base font-medium text-[#15171a] no-underline hover:bg-[#f6f6f6]"
+			>
+				Accueil
+			</a>
+			<a
+				href="/blog/"
+				class="rounded-md px-3 py-2 text-base font-medium text-[#15171a] no-underline hover:bg-[#f6f6f6]"
+			>
+				Articles
+			</a>
+			<a
+				href="/blog/tags/"
+				class="rounded-md px-3 py-2 text-base font-medium text-[#15171a] no-underline hover:bg-[#f6f6f6]"
+			>
+				Sujets
+			</a>
+			<a
+				href="/about/"
+				class="rounded-md px-3 py-2 text-base font-medium text-[#15171a] no-underline hover:bg-[#f6f6f6]"
+			>
+				À propos
+			</a>
+			<a
+				href="/rss.xml"
+				class="rounded-md px-3 py-2 text-base font-medium text-[#666666] no-underline hover:bg-[#f6f6f6] hover:text-[#15171a]"
+			>
+				Flux RSS
+			</a>
+		</div>
+	</div>
 </header>
+
+<SearchModal />
+
+<script>
+	const toggle = document.getElementById("mobile-menu-toggle");
+	const menu = document.getElementById("mobile-menu");
+	const iconOpen = document.getElementById("mobile-menu-icon-open");
+	const iconClose = document.getElementById("mobile-menu-icon-close");
+
+	toggle?.addEventListener("click", () => {
+		const isOpen = menu?.classList.contains("hidden") === false;
+		menu?.classList.toggle("hidden", isOpen);
+		iconOpen?.classList.toggle("hidden", !isOpen);
+		iconClose?.classList.toggle("hidden", isOpen);
+		toggle.setAttribute("aria-expanded", String(!isOpen));
+		toggle.setAttribute(
+			"aria-label",
+			isOpen ? "Ouvrir le menu" : "Fermer le menu",
+		);
+	});
+</script>

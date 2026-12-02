@@ -1,0 +1,319 @@
+---
+import { getPublishedPosts, getSortedTags } from "../lib/posts";
+
+const posts = await getPublishedPosts();
+const topTags = getSortedTags(posts).slice(0, 8);
+---
+
+<dialog
+	id="search-dialog"
+	aria-label="Rechercher dans le blog"
+	class="m-auto mt-4 sm:mt-16 w-[calc(100%-1.5rem)] max-w-2xl rounded-xl border border-[#e6e6e6] bg-white p-0 text-[#15171a] shadow-2xl backdrop:bg-[#15171a]/40 backdrop:backdrop-blur-[2px]"
+>
+	<div class="flex items-center gap-3 border-b border-[#e6e6e6] px-4 py-3.5 sm:px-5">
+		<svg
+			aria-hidden="true"
+			class="h-5 w-5 shrink-0 text-[#666666]"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			viewBox="0 0 24 24"
+		>
+			<circle cx="11" cy="11" r="8" />
+			<path stroke-linecap="round" d="m21 21-4.35-4.35" />
+		</svg>
+		<input
+			id="search-input"
+			type="text"
+			enterkeyhint="search"
+			autocomplete="off"
+			spellcheck="false"
+			placeholder="Rechercher un article, un sujet, un mot-clé…"
+			class="w-full border-0 bg-transparent text-base text-[#15171a] placeholder-[#999999] focus:outline-none"
+		/>
+		<button
+			id="close-search"
+			type="button"
+			aria-label="Fermer la recherche"
+			class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#666666] hover:bg-[#f6f6f6] hover:text-[#15171a] transition-colors"
+		>
+			<svg
+				aria-hidden="true"
+				class="h-4 w-4"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				viewBox="0 0 24 24"
+			>
+				<path stroke-linecap="round" d="M6 18 18 6M6 6l12 12" />
+			</svg>
+		</button>
+	</div>
+
+	<div id="search-results" class="max-h-[70vh] overflow-y-auto p-4 sm:p-5">
+		<div id="search-empty-state">
+			<p class="mb-3 text-xs font-semibold uppercase tracking-wider text-[#666666]">
+				Sujets principaux
+			</p>
+			<div class="flex flex-wrap gap-2">
+				{topTags.map(({ tag, count }) => (
+					<a
+						href={`/blog/tag/${encodeURIComponent(tag)}/`}
+						class="inline-flex items-center gap-1.5 rounded-full border border-[#e6e6e6] px-3 py-1.5 text-sm font-medium text-[#15171a] no-underline hover:border-[#15171a] hover:bg-[#15171a] hover:text-white transition-colors"
+					>
+						<span>{tag}</span>
+						<span class="text-xs opacity-60">{count}</span>
+					</a>
+				))}
+			</div>
+			<p class="mt-5 text-xs text-[#666666]">
+				Tapez pour rechercher parmi les {posts.length} articles publiés.
+			</p>
+		</div>
+		<ul
+			id="search-list"
+			class="hidden divide-y divide-[#f0f0f0]"
+			role="listbox"
+		></ul>
+		<p
+			id="search-no-results"
+			class="hidden py-8 text-center text-sm text-[#666666]"
+		>
+			Aucun article ne correspond à votre recherche.
+		</p>
+	</div>
+</dialog>
+
+<script>
+	interface SearchItem {
+		slug: string;
+		url: string;
+		title: string;
+		description: string;
+		tags: string[];
+		date: string;
+		excerpt: string;
+	}
+
+	const dialog = document.getElementById(
+		"search-dialog",
+	) as HTMLDialogElement | null;
+	const input = document.getElementById(
+		"search-input",
+	) as HTMLInputElement | null;
+	const closeBtn = document.getElementById("close-search");
+	const emptyState = document.getElementById("search-empty-state");
+	const list = document.getElementById("search-list");
+	const noResults = document.getElementById("search-no-results");
+
+	let cachedItems: SearchItem[] | null = null;
+	let loadingPromise: Promise<SearchItem[]> | null = null;
+	let activeIndex = -1;
+
+	function normalize(text: string): string {
+		return text
+			.toLowerCase()
+			.normalize("NFD")
+			.replace(/[\u0300-\u036f]/g, "");
+	}
+
+	async function loadIndex(): Promise<SearchItem[]> {
+		if (cachedItems) return cachedItems;
+		if (!loadingPromise) {
+			loadingPromise = fetch("/search.json")
+				.then((res) => (res.ok ? res.json() : []))
+				.then((data: SearchItem[]) => {
+					cachedItems = data;
+					return data;
+				})
+				.catch(() => []);
+		}
+		return loadingPromise;
+	}
+
+	function escapeHtml(str: string): string {
+		return str
+			.replace(/&/g, "&amp;")
+			.replace(/</g, "&lt;")
+			.replace(/>/g, "&gt;")
+			.replace(/"/g, "&quot;");
+	}
+
+	function renderResults(query: string, items: SearchItem[]) {
+		if (!emptyState || !list || !noResults) return;
+		const trimmed = query.trim();
+
+		if (!trimmed) {
+			emptyState.classList.remove("hidden");
+			list.classList.add("hidden");
+			noResults.classList.add("hidden");
+			list.innerHTML = "";
+			activeIndex = -1;
+			return;
+		}
+
+		emptyState.classList.add("hidden");
+		const terms = normalize(trimmed).split(/\s+/).filter(Boolean);
+
+		const scored = items
+			.map((item) => {
+				const nTitle = normalize(item.title);
+				const nTags = normalize(item.tags.join(" "));
+				const nDesc = normalize(item.description);
+				const nExcerpt = normalize(item.excerpt);
+				const combined = `${nTitle} ${nTags} ${nDesc} ${nExcerpt}`;
+
+				if (!terms.every((t) => combined.includes(t))) {
+					return null;
+				}
+
+				let score = 0;
+				for (const t of terms) {
+					if (nTitle.includes(t)) score += 10;
+					if (nTags.includes(t)) score += 6;
+					if (nDesc.includes(t)) score += 4;
+					if (nExcerpt.includes(t)) score += 1;
+				}
+				return { item, score };
+			})
+			.filter(
+				(entry): entry is { item: SearchItem; score: number } => entry !== null,
+			)
+			.sort((a, b) => b.score - a.score)
+			.slice(0, 12);
+
+		if (scored.length === 0) {
+			list.classList.add("hidden");
+			list.innerHTML = "";
+			noResults.classList.remove("hidden");
+			activeIndex = -1;
+			return;
+		}
+
+		noResults.classList.add("hidden");
+		list.classList.remove("hidden");
+		activeIndex = 0;
+
+		list.innerHTML = scored
+			.map(({ item }, idx) => {
+				const tagsHtml = item.tags
+					.slice(0, 3)
+					.map(
+						(tag) =>
+							`<span class="inline-block rounded-full border border-[#e6e6e6] px-2 py-0.5 text-[11px] font-medium text-[#666666]">${escapeHtml(tag)}</span>`,
+					)
+					.join("");
+
+				return `
+					<li role="option" aria-selected="${idx === 0 ? "true" : "false"}">
+						<a
+							href="${escapeHtml(item.url)}"
+							data-search-result
+							class="block rounded-lg px-3 py-3 no-underline transition-colors hover:bg-[#f6f6f6] ${idx === 0 ? "bg-[#f6f6f6]" : ""}"
+						>
+							<div class="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#666666] mb-1">
+								<span>${escapeHtml(item.date)}</span>
+							</div>
+							<p class="font-display text-base font-bold text-[#15171a] leading-snug mb-1">
+								${escapeHtml(item.title)}
+							</p>
+							<p class="text-sm text-[#555555] line-clamp-2 mb-2">
+								${escapeHtml(item.description)}
+							</p>
+							${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ""}
+						</a>
+					</li>
+				`;
+			})
+			.join("");
+	}
+
+	function highlightActiveResult() {
+		if (!list) return;
+		const links = Array.from(
+			list.querySelectorAll<HTMLAnchorElement>("[data-search-result]"),
+		);
+		links.forEach((link, idx) => {
+			const li = link.closest("li");
+			const isSelected = idx === activeIndex;
+			link.classList.toggle("bg-[#f6f6f6]", isSelected);
+			if (li) li.setAttribute("aria-selected", isSelected ? "true" : "false");
+			if (isSelected) link.scrollIntoView({ block: "nearest" });
+		});
+	}
+
+	async function openSearch() {
+		if (!dialog || !input) return;
+		dialog.showModal();
+		input.focus();
+		const items = await loadIndex();
+		if (input.value.trim()) {
+			renderResults(input.value, items);
+		}
+	}
+
+	document.querySelectorAll("[data-open-search]").forEach((btn) => {
+		btn.addEventListener("click", openSearch);
+	});
+
+	closeBtn?.addEventListener("click", () => dialog?.close());
+
+	dialog?.addEventListener("click", (event) => {
+		if (event.target === dialog) {
+			dialog.close();
+		}
+	});
+
+	input?.addEventListener("input", async () => {
+		const items = await loadIndex();
+		renderResults(input.value, items);
+	});
+
+	input?.addEventListener("keydown", (event) => {
+		if (!list || list.classList.contains("hidden")) return;
+		const links = Array.from(
+			list.querySelectorAll<HTMLAnchorElement>("[data-search-result]"),
+		);
+		if (links.length === 0) return;
+
+		if (event.key === "ArrowDown") {
+			event.preventDefault();
+			activeIndex = (activeIndex + 1) % links.length;
+			highlightActiveResult();
+		} else if (event.key === "ArrowUp") {
+			event.preventDefault();
+			activeIndex = (activeIndex - 1 + links.length) % links.length;
+			highlightActiveResult();
+		} else if (
+			event.key === "Enter" &&
+			activeIndex >= 0 &&
+			links[activeIndex]
+		) {
+			event.preventDefault();
+			window.location.href = links[activeIndex].href;
+		}
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+			event.preventDefault();
+			if (dialog?.open) {
+				dialog.close();
+			} else {
+				openSearch();
+			}
+			return;
+		}
+
+		const target = event.target as HTMLElement | null;
+		const isTyping =
+			target?.tagName === "INPUT" ||
+			target?.tagName === "TEXTAREA" ||
+			target?.isContentEditable;
+
+		if (!isTyping && event.key === "/" && !dialog?.open) {
+			event.preventDefault();
+			openSearch();
+		}
+	});
+</script>

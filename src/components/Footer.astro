@@ -4,17 +4,46 @@ import { SITE_TITLE } from "../consts";
 const today = new Date();
 ---
 
-<footer class="py-8 px-4 text-center bg-gray-100 text-gray-600">
-	<p class="mb-4">
-		&copy; {today.getFullYear()}
-		{SITE_TITLE}. Tous droits réservés.
-	</p>
-	<p class="text-sm">
-		<a
-			href="/rss.xml"
-			class="text-gray-600 hover:text-accent transition-colors duration-200"
+<footer class="border-t border-[#e6e6e6] bg-white py-14 px-4 text-center">
+	<div class="max-w-6xl mx-auto flex flex-col items-center gap-5">
+		<nav
+			aria-label="Pied de page"
+			class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm"
 		>
-			Flux RSS
-		</a>
-	</p>
+			<a
+				href="/"
+				class="text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				Accueil
+			</a>
+			<a
+				href="/blog/"
+				class="text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				Articles
+			</a>
+			<a
+				href="/blog/tags/"
+				class="text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				Sujets
+			</a>
+			<a
+				href="/about/"
+				class="text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				À propos
+			</a>
+			<a
+				href="/rss.xml"
+				class="text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				Flux RSS
+			</a>
+		</nav>
+
+		<p class="text-xs text-[#666666]">
+			{SITE_TITLE} &copy; {today.getFullYear()}. Tous droits réservés.
+		</p>
+	</div>
 </footer>

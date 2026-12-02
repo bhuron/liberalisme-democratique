@@ -1,0 +1,134 @@
+---
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import type { TagCount } from "../lib/posts";
+
+interface Props {
+	tags: TagCount[];
+	totalTagCount?: number;
+	activeTag?: string;
+	maxTags?: number;
+}
+
+const {
+	tags,
+	totalTagCount = tags.length,
+	activeTag,
+	maxTags = 10,
+} = Astro.props;
+
+const visibleTags = tags.slice(0, maxTags);
+---
+
+<aside class="lg:sticky lg:top-10 space-y-12">
+	<!-- À propos -->
+	<section aria-labelledby="sidebar-about-title">
+		<h2 id="sidebar-about-title" class="editorial-section-title mb-6">
+			À propos
+		</h2>
+		<div class="flex items-center gap-4 mb-4">
+			<img
+				src="/favicon.svg"
+				alt=""
+				width="48"
+				height="48"
+				class="w-12 h-12 shrink-0 rounded-lg border border-[#e6e6e6]"
+			/>
+			<div>
+				<h3 class="font-display text-lg font-bold text-[#15171a] leading-snug">
+					{SITE_TITLE}
+				</h3>
+				<p class="text-sm text-[#666666] leading-snug">{SITE_DESCRIPTION}</p>
+			</div>
+		</div>
+		<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+			<a
+				href="/about/"
+				class="font-medium text-[#15171a] underline decoration-[#cccccc] underline-offset-4 hover:decoration-[#15171a] transition-colors"
+			>
+				En savoir plus
+			</a>
+			<a
+				href="/rss.xml"
+				class="inline-flex items-center gap-1.5 font-medium text-[#666666] hover:text-[#15171a] no-underline transition-colors"
+			>
+				<svg
+					aria-hidden="true"
+					class="h-3.5 w-3.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M4 11a9 9 0 0 1 9 9"
+					/>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M4 4a16 16 0 0 1 16 16"
+					/>
+					<circle cx="5" cy="19" r="1" fill="currentColor" />
+				</svg>
+				Flux RSS
+			</a>
+		</div>
+	</section>
+
+	<!-- Sujets -->
+	{visibleTags.length > 0 && (
+		<section aria-labelledby="sidebar-topics-title">
+			<h2 id="sidebar-topics-title" class="editorial-section-title mb-4">
+				Sujets
+			</h2>
+			<ul class="divide-y divide-[#f2f2f2]">
+				{visibleTags.map(({ tag, count }) => {
+					const isActive = activeTag === tag;
+					return (
+						<li>
+							<a
+								href={`/blog/tag/${encodeURIComponent(tag)}/`}
+								aria-current={isActive ? "page" : undefined}
+								class="group flex items-center justify-between gap-3 py-2.5 no-underline"
+							>
+								<span
+									class:list={[
+										"font-display text-base font-semibold transition-colors",
+										isActive
+											? "text-[#15171a] underline underline-offset-4"
+											: "text-[#15171a] group-hover:opacity-70",
+									]}
+								>
+									{tag}
+								</span>
+								<span
+									class:list={[
+										"shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
+										isActive
+											? "border-[#15171a] bg-[#15171a] text-white"
+											: "border-[#e6e6e6] text-[#666666] group-hover:border-[#15171a] group-hover:text-[#15171a]",
+									]}
+								>
+									{count} {count === 1 ? "article" : "articles"}
+								</span>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+
+			{totalTagCount > visibleTags.length && (
+				<div class="mt-4 pt-3 border-t border-[#e6e6e6]">
+					<a
+						href="/blog/tags/"
+						class="inline-flex items-center gap-1.5 text-sm font-medium text-[#15171a] no-underline hover:opacity-70 transition-opacity"
+					>
+						<span>Tous les sujets ({totalTagCount})</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				</div>
+			)}
+		</section>
+	)}
+</aside>

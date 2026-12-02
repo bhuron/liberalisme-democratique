@@ -1,27 +1,18 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import BaseHead from "../../../components/BaseHead.astro";
 import Footer from "../../../components/Footer.astro";
 import FormattedDate from "../../../components/FormattedDate.astro";
 import Header from "../../../components/Header.astro";
+import Sidebar from "../../../components/Sidebar.astro";
 import { SITE_TITLE } from "../../../consts";
+import { getPublishedPosts, getSortedTags } from "../../../lib/posts";
 
 export async function getStaticPaths() {
-	const allPosts = await getCollection("blog");
+	const allPosts = await getPublishedPosts();
+	const sortedTags = getSortedTags(allPosts);
 
-	// Get all unique tags
-	const tagSet = new Set<string>();
-	for (const post of allPosts) {
-		if (post.data.tags && !post.data.draft) {
-			for (const tag of post.data.tags) {
-				tagSet.add(tag);
-			}
-		}
-	}
-
-	// Create a path for each tag
-	return Array.from(tagSet).map((tag) => ({
+	return sortedTags.map(({ tag }) => ({
 		params: { tag },
 		props: { tag },
 	}));
@@ -29,11 +20,9 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.props;
 
-// Get posts for this tag
-const allPosts = await getCollection("blog");
-const posts = allPosts
-	.filter((post) => !post.data.draft && post.data.tags?.includes(tag))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const allPosts = await getPublishedPosts();
+const sortedTags = getSortedTags(allPosts);
+const posts = allPosts.filter((post) => post.data.tags?.includes(tag));
 ---
 
 <!doctype html>
@@ -41,63 +30,121 @@ const posts = allPosts
 	<head>
 		<BaseHead
 			title={`${tag} - ${SITE_TITLE}`}
-			description={`Articles avec le tag ${tag}`}
+			description={`Articles sur le thème ${tag} — ${SITE_TITLE}`}
 		/>
 	</head>
-	<body class="min-h-screen">
+	<body class="min-h-screen flex flex-col bg-white text-[#333333]">
 		<Header />
-		<main id="main" class="max-w-6xl mx-auto px-4 py-12 md:py-16">
-			<h1 class="text-5xl font-extrabold mb-4 text-black">{tag}</h1>
-			<p class="text-gray-600 mb-8">
-				<a href="/blog" class="text-accent hover:text-accent-dark">
-					← Retour à tous les articles
-				</a>
-			</p>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-				{posts.map((post, index) => {
-					const imageSrc = post.data.image?.src;
-					const imageAlt = post.data.image?.alt || "";
-					return (
-						<article class="group relative flex flex-col">
-							<a href={`/blog/${post.id}/`} class="block no-underline">
-								{imageSrc && (
-									<div class="w-full h-48 overflow-hidden">
-										<Image
-											width={400}
-											height={200}
-											src={imageSrc}
-											alt={imageAlt}
-											class="w-full h-full object-cover"
-											loading={index < 6 ? "eager" : "lazy"}
-											decoding={index < 6 ? "sync" : "async"}
-										/>
-									</div>
-								)}
-								<div class="p-6">
-									<h2 class="text-xl font-bold mb-2 text-black hover:text-accent transition-colors">
-										{post.data.title}
-									</h2>
-									<p class="text-gray-600 mb-3 text-sm">
-										<FormattedDate date={post.data.pubDate} />
-										{post.data.author && ` • ${post.data.author}`}
-										{post.data.tags && post.data.tags.length > 0 && (
-											<span class="ml-2">{post.data.tags.join(", ")}</span>
-										)}
-									</p>
-								</div>
-							</a>
-						</article>
-					);
-				})}
-			</div>
-
-			{posts.length === 0 && (
-				<p class="text-center text-gray-600 py-12">
-					Aucun article avec le tag "{tag}".
+		<main
+			id="main"
+			class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"
+		>
+			<header class="mb-12 pb-8 border-b border-[#e6e6e6]">
+				<p class="text-xs font-semibold uppercase tracking-wider text-[#666666] mb-3">
+					Sujet · {posts.length} {posts.length === 1 ? "article" : "articles"}
 				</p>
-			)}
+				<h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#15171a] mb-4">
+					{tag}
+				</h1>
+				<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<a
+						href="/blog/"
+						class="font-medium text-[#666666] no-underline hover:text-[#15171a] transition-colors"
+					>
+						← Tous les articles
+					</a>
+					<a
+						href="/blog/tags/"
+						class="font-medium text-[#666666] no-underline hover:text-[#15171a] transition-colors"
+					>
+						Tous les sujets →
+					</a>
+				</div>
+			</header>
+
+			<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] gap-14 lg:gap-16 items-start">
+				<section aria-label={`Articles dans ${tag}`}>
+					{posts.length > 0 ? (
+						<div class="divide-y divide-[#e6e6e6]">
+							{posts.map((post, index) => {
+								const imageSrc = post.data.image?.src;
+								const imageAlt = post.data.image?.alt || "";
+								return (
+									<article class="group py-8 first:pt-0">
+										<div class="flex flex-col sm:flex-row sm:items-start gap-5">
+											{imageSrc && (
+												<a
+													href={`/blog/${post.id}/`}
+													class="block sm:w-44 shrink-0 aspect-[16/10] overflow-hidden rounded-sm border border-[#e6e6e6] bg-[#f6f6f6]"
+												>
+													<Image
+														width={360}
+														height={225}
+														src={imageSrc}
+														alt={imageAlt}
+														class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+														loading={index < 4 ? "eager" : "lazy"}
+														decoding={index < 4 ? "sync" : "async"}
+													/>
+												</a>
+											)}
+											<div class="min-w-0 flex-1">
+												<a
+													href={`/blog/${post.id}/`}
+													class="block no-underline"
+												>
+													<h2 class="font-display text-xl sm:text-2xl font-bold leading-snug text-[#15171a] group-hover:opacity-75 transition-opacity mb-2">
+														{post.data.title}
+													</h2>
+													<p class="text-sm sm:text-base text-[#555555] leading-relaxed mb-3">
+														{post.data.description}
+													</p>
+												</a>
+												<div class="flex flex-wrap items-center gap-2 text-xs text-[#666666]">
+													<span class="font-medium uppercase tracking-wider text-[#15171a]">
+														<FormattedDate date={post.data.pubDate} short />
+													</span>
+													{post.data.tags && post.data.tags.length > 0 && (
+														<div class="flex flex-wrap gap-1.5">
+															{post.data.tags.map((itemTag) => (
+																<a
+																	href={`/blog/tag/${encodeURIComponent(itemTag)}/`}
+																	class:list={[
+																		"rounded-full border px-2 py-0.5 text-[11px] font-medium no-underline transition-colors",
+																		itemTag === tag
+																			? "border-[#15171a] bg-[#15171a] text-white"
+																			: "border-[#e6e6e6] text-[#666666] hover:border-[#15171a] hover:text-[#15171a]",
+																	]}
+																>
+																	{itemTag}
+																</a>
+															))}
+														</div>
+													)}
+												</div>
+											</div>
+										</div>
+									</article>
+								);
+							})}
+						</div>
+					) : (
+						<p class="text-center text-[#666666] py-12">
+							Aucun article avec le sujet « {tag} ».
+						</p>
+					)}
+				</section>
+
+				<Sidebar
+					tags={sortedTags}
+					totalTagCount={sortedTags.length}
+					activeTag={tag}
+					maxTags={12}
+				/>
+			</div>
 		</main>
+
 		<Footer />
 	</body>
 </html>

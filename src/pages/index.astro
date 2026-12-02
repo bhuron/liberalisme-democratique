@@ -1,33 +1,16 @@
 ---
-import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
 import FormattedDate from "../components/FormattedDate.astro";
+import Header from "../components/Header.astro";
+import Sidebar from "../components/Sidebar.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { getPublishedPosts, getSortedTags } from "../lib/posts";
 
-const publishedPosts = (await getCollection("blog"))
-	.filter((post) => !post.data.draft)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const featuredPosts = publishedPosts.slice(0, 3);
-
-// Count tags across all published posts
-const tagCounts = new Map<string, number>();
-for (const post of publishedPosts) {
-	if (post.data.tags) {
-		for (const tag of post.data.tags) {
-			tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-		}
-	}
-}
-
-// Get top 3 tags
-const topTags = Array.from(tagCounts.entries())
-	.sort((a, b) => b[1] - a[1])
-	.slice(0, 3)
-	.map(([tag, count]) => ({ tag, count }));
+const publishedPosts = await getPublishedPosts();
+const featuredPost = publishedPosts[0];
+const feedPosts = publishedPosts.slice(1, 10);
+const sortedTags = getSortedTags(publishedPosts);
 ---
 
 <!doctype html>
@@ -35,112 +18,130 @@ const topTags = Array.from(tagCounts.entries())
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
-	<body class="min-h-screen">
+	<body class="min-h-screen flex flex-col bg-white text-[#333333]">
 		<Header />
-		<main id="main" class="max-w-6xl mx-auto px-4 py-12 md:py-16">
-			<!-- Hero section -->
-			<section class="text-center mb-24">
-				<h1 class="text-5xl md:text-6xl font-extrabold mb-8 text-black tracking-tight">
-					{SITE_TITLE}
-				</h1>
-				<p class="text-xl text-gray-700 max-w-2xl mx-auto mb-12 leading-relaxed">
-					{SITE_DESCRIPTION}
-				</p>
-			</section>
 
-			<!-- Featured posts -->
-			<section class="mb-24">
-				<h2 class="text-3xl font-extrabold mb-10 text-black">
-					Articles récents
-				</h2>
-				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-					{featuredPosts.map((post) => {
-						const imageSrc = post.data.image?.src;
-						const imageAlt = post.data.image?.alt || "";
-						return (
-							<article class="group relative flex flex-col">
-								<a href={`/blog/${post.id}/`} class="block no-underline">
-									{imageSrc && (
-										<div class="w-full h-56 mb-6 overflow-hidden rounded-xl">
-											<Image
-												width={400}
-												height={250}
-												src={imageSrc}
-												alt={imageAlt}
-												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-												loading="eager"
-												decoding="sync"
-											/>
-										</div>
-									)}
-									<div class="">
-										<h3 class="text-xl font-extrabold mb-3 text-black group-hover:text-accent transition-colors">
+		<main
+			id="main"
+			class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"
+		>
+			{featuredPost ? (
+				<section aria-labelledby="featured-post-title" class="mb-14 sm:mb-20">
+					<p class="text-xs font-semibold uppercase tracking-wider text-[#666666] mb-3">
+						<span class="text-[#15171a]">À la une</span>
+						<span aria-hidden="true" class="mx-2">
+							—
+						</span>
+						<FormattedDate date={featuredPost.data.pubDate} short />
+					</p>
+
+					<a
+						href={`/blog/${featuredPost.id}/`}
+						class="group block no-underline"
+					>
+						<h1
+							id="featured-post-title"
+							class="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.08] tracking-tight text-[#15171a] group-hover:opacity-75 transition-opacity mb-5"
+						>
+							{featuredPost.data.title}
+						</h1>
+						<p class="text-lg sm:text-xl text-[#444444] leading-relaxed max-w-3xl mb-5">
+							{featuredPost.data.description}
+						</p>
+					</a>
+
+					{featuredPost.data.tags && featuredPost.data.tags.length > 0 && (
+						<div class="flex flex-wrap gap-2">
+							{featuredPost.data.tags.map((tag) => (
+								<a
+									href={`/blog/tag/${encodeURIComponent(tag)}/`}
+									class="inline-block rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#555555] no-underline hover:border-[#15171a] hover:text-[#15171a] transition-colors"
+								>
+									{tag}
+								</a>
+							))}
+						</div>
+					)}
+				</section>
+			) : (
+				<p class="text-center text-[#666666] py-12">
+					Aucun article publié pour le moment.
+				</p>
+			)}
+
+			{publishedPosts.length > 0 && (
+				<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] gap-14 lg:gap-16 items-start">
+					<!-- Editorial Feed -->
+					<section aria-labelledby="feed-title">
+						<h2 id="feed-title" class="editorial-section-title mb-10">
+							Plus d'articles
+						</h2>
+
+						<div class="space-y-12">
+							{feedPosts.map((post) => (
+								<article class="group">
+									<a href={`/blog/${post.id}/`} class="block no-underline">
+										<h3 class="font-display text-2xl sm:text-[1.75rem] font-bold leading-snug tracking-tight text-[#15171a] group-hover:opacity-75 transition-opacity mb-2.5">
 											{post.data.title}
 										</h3>
-										<p class="text-gray-500 mb-4 text-sm font-medium italic">
-											<FormattedDate date={post.data.pubDate} />
-											{post.data.author && ` • ${post.data.author}`}
+										<p class="text-base sm:text-[1.0625rem] text-[#555555] leading-relaxed mb-3.5">
+											{post.data.description}
 										</p>
-									</div>
-								</a>
-							</article>
-						);
-					})}
-				</div>
-				{featuredPosts.length === 0 ? (
-					<p class="text-center text-gray-600 py-12">
-						Aucun article publié pour le moment.
-					</p>
-				) : (
-					<div class="text-center mt-10">
-						<a
-							href="/blog"
-							class="inline-flex items-center text-accent hover:text-accent-dark font-medium"
-						>
-							Voir tous les articles
-							<svg
-								class="ml-2 w-5 h-5"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M14 5l7 7m0 0l-7 7m7-7H3"
-								/>
-							</svg>
-						</a>
-					</div>
-				)}
-			</section>
+									</a>
 
-			<!-- Topics section -->
-			<section class="py-16 border-t border-gray-200">
-				<div class="max-w-4xl mx-auto text-center">
-					<h2 class="text-3xl font-extrabold mb-12 text-black">
-						Explorez par sujet
-					</h2>
-					<div class="flex flex-wrap justify-center gap-4">
-						{topTags.map(({ tag, count }) => (
+									<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium uppercase tracking-wider text-[#666666]">
+										<span class="text-[#15171a]">
+											<FormattedDate date={post.data.pubDate} short />
+										</span>
+										{post.data.tags && post.data.tags.length > 0 && (
+											<>
+												<span aria-hidden="true" class="text-[#cccccc]">
+													·
+												</span>
+												<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+													{post.data.tags.map((tag, index) => (
+														<>
+															{index > 0 && (
+																<span aria-hidden="true" class="text-[#cccccc]">
+																	·
+																</span>
+															)}
+															<a
+																href={`/blog/tag/${encodeURIComponent(tag)}/`}
+																class="text-[#666666] no-underline hover:text-[#15171a] transition-colors"
+															>
+																{tag}
+															</a>
+														</>
+													))}
+												</div>
+											</>
+										)}
+									</div>
+								</article>
+							))}
+						</div>
+
+						<div class="mt-12">
 							<a
-								href={`/blog/tag/${encodeURIComponent(tag)}/`}
-								class="group inline-flex flex-col items-center px-8 py-6 bg-gray-50 hover:bg-accent/10 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg border border-gray-200 hover:border-accent/30"
+								href="/blog/"
+								class="flex w-full items-center justify-center rounded-md border border-[#e6e6e6] bg-white px-6 py-3.5 text-sm font-semibold text-[#15171a] no-underline hover:border-[#15171a] hover:bg-[#f6f6f6] transition-colors"
 							>
-								<span class="text-2xl font-extrabold text-gray-900 group-hover:text-accent mb-2 transition-colors">
-									{tag}
-								</span>
-								<span class="text-sm font-medium text-gray-500">
-									{count} {count === 1 ? "article" : "articles"}
-								</span>
+								Voir tous les articles ({publishedPosts.length})
 							</a>
-						))}
-					</div>
+						</div>
+					</section>
+
+					<!-- Sticky Sidebar -->
+					<Sidebar
+						tags={sortedTags}
+						totalTagCount={sortedTags.length}
+						maxTags={10}
+					/>
 				</div>
-			</section>
+			)}
 		</main>
+
 		<Footer />
 	</body>
 </html>

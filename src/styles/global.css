@@ -3,49 +3,62 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Outfit', sans-serif;
-  --color-accent: #312e81;
-  /* Deep Indigo */
-  --color-accent-dark: #1e1b4b;
-  --color-black: #0f172a;
-  /* Slate-900 */
-  --color-gray-50: #f8fafc;
-  /* Slate-50 */
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display:
+    'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Monochrome Editorial Palette (inspired by liberalisme-democratique.fr) */
+  --color-accent: #15171a;
+  --color-accent-dark: #000000;
+  --color-black: #15171a;
+  --color-ink: #15171a;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f6f6;
+  --color-border: #e6e6e6;
+  --color-border-hover: #cccccc;
+
+  --color-gray-50: #ffffff;
+  --color-gray-100: #f6f6f6;
+  --color-gray-200: #e6e6e6;
+  --color-gray-300: #cccccc;
+  --color-gray-400: #999999;
+  --color-gray-500: #666666;
+  --color-gray-600: #555555;
+  --color-gray-700: #333333;
+  --color-gray-800: #222222;
+  --color-gray-900: #15171a;
 
   /* Typography variables */
   --typography-prose-body: var(--color-gray-700);
-  --typography-prose-headings: var(--color-black);
-  --typography-prose-links: var(--color-accent);
-  --typography-prose-bold: var(--color-black);
-  --typography-prose-counters: var(--color-gray-600);
-  --typography-prose-bullets: var(--color-gray-600);
-  --typography-prose-hr: var(--color-gray-200);
+  --typography-prose-headings: var(--color-ink);
+  --typography-prose-links: var(--color-ink);
+  --typography-prose-bold: var(--color-ink);
+  --typography-prose-counters: var(--color-gray-500);
+  --typography-prose-bullets: var(--color-gray-500);
+  --typography-prose-hr: var(--color-border);
   --typography-prose-quotes: var(--color-gray-700);
-  --typography-prose-quote-borders: var(--color-accent);
-  --typography-prose-captions: var(--color-gray-600);
-  --typography-prose-code: var(--color-gray-700);
+  --typography-prose-quote-borders: var(--color-ink);
+  --typography-prose-captions: var(--color-gray-500);
+  --typography-prose-code: var(--color-ink);
   --typography-prose-pre-code: var(--color-gray-700);
-  --typography-prose-pre-bg: var(--color-gray-100);
-  --typography-prose-th-borders: var(--color-gray-200);
-  --typography-prose-td-borders: var(--color-gray-200);
+  --typography-prose-pre-bg: var(--color-surface-subtle);
+  --typography-prose-th-borders: var(--color-border);
+  --typography-prose-td-borders: var(--color-border);
 }
 
-/* Custom typography styles */
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-gray-50);
-    color: var(--color-gray-900);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-gray-700);
   }
 
   .font-display {
@@ -59,18 +72,42 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 800;
+    color: var(--color-ink);
+    font-weight: 700;
     letter-spacing: -0.025em;
   }
 
+  /* Article prose: 720px measure, comfortable 20px-21px reading size */
   .prose {
-    max-width: 70ch;
+    max-width: 720px;
+    color: var(--color-gray-700);
   }
 
   .prose p {
     font-size: 1.25rem !important;
-    line-height: 1.6 !important;
+    line-height: 1.65 !important;
     margin-bottom: 1.5em;
+  }
+
+  @media (min-width: 768px) {
+    .prose p {
+      font-size: 1.3125rem !important;
+    }
+  }
+
+  .prose a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-hover);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+    transition:
+      text-decoration-color 0.15s ease,
+      opacity 0.15s ease;
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--color-ink);
   }
 
   .prose h1,
@@ -78,21 +115,31 @@
   .prose h3,
   .prose h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    margin-top: 2.5em;
-    margin-bottom: 1em;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-top: 2.2em;
+    margin-bottom: 0.85em;
+  }
+
+  .prose h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .prose h3 {
+    font-size: 1.45rem;
+    line-height: 1.25;
   }
 
   .prose blockquote {
     font-style: normal;
     font-weight: 400;
-    border-left-width: 3px;
-    border-left-color: var(--color-accent);
+    border-left-width: 2px;
+    border-left-color: var(--color-ink);
     padding-left: 1.5rem;
     margin: 2em 0;
     color: var(--color-gray-600);
-    font-size: 1.1em;
-    line-height: 1.8;
+    line-height: 1.75;
   }
 
   .prose blockquote p {
@@ -114,10 +161,16 @@
 
   .prose li {
     font-size: 1.25rem !important;
-    line-height: 1.6 !important;
+    line-height: 1.65 !important;
     margin-top: 0.5em !important;
     margin-bottom: 0.5em !important;
     padding-left: 0.375em !important;
+  }
+
+  @media (min-width: 768px) {
+    .prose li {
+      font-size: 1.3125rem !important;
+    }
   }
 
   .prose ul {
@@ -128,22 +181,43 @@
     list-style-type: decimal !important;
   }
 
-  /* Target list markers specifically if needed, 
-     though Tailwind's prose usually handles this via variables */
   .prose li::marker {
-    color: var(--color-accent) !important;
+    color: var(--color-ink) !important;
     font-weight: 600;
+  }
+
+  .prose hr {
+    border-color: var(--color-border);
+    margin: 3em 0;
   }
 }
 
-/* Custom utility classes */
+/* Editorial section heading with trailing hairline rule */
+.editorial-section-title {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.editorial-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
 
 /* Hide scrollbar for horizontal scroll containers */
 .scrollbar-hide {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+  display: none;
 }

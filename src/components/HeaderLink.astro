@@ -5,17 +5,23 @@ type Props = HTMLAttributes<"a">;
 
 const { href, class: className, ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === "/" + (subpath?.[0] || "");
+const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+const normalizedHref =
+	typeof href === "string" && href !== "/" ? href.replace(/\/+$/, "") : href;
+const isActive =
+	normalizedHref === normalizedPath ||
+	(normalizedHref === "/blog" &&
+		normalizedPath.startsWith("/blog") &&
+		!normalizedPath.startsWith("/blog/tags"));
 ---
 
 <a
 	href={href}
 	aria-current={isActive ? "page" : undefined}
 	class:list={[
+		"nav-link relative inline-block no-underline px-3 py-2 text-sm font-medium transition-colors duration-150",
+		isActive ? "text-[#15171a]" : "text-[#666666] hover:text-[#15171a]",
 		className,
-		"nav-link relative inline-block no-underline px-3 py-2 text-sm sm:text-base font-medium text-gray-600 hover:text-accent transition-colors duration-200",
-		{ "text-accent": isActive },
 	]}
 	{...props}
 >
@@ -29,15 +35,15 @@ const isActive = href === pathname || href === "/" + (subpath?.[0] || "");
 		left: 0.75rem;
 		right: 0.75rem;
 		bottom: 0.25rem;
-		height: 2px;
-		background-color: var(--color-accent);
+		height: 1.5px;
+		background-color: var(--color-ink);
 		transform: scaleX(0);
 		transform-origin: left;
-		transition: transform 0.2s ease-out;
+		transition: transform 0.18s ease-out;
 	}
 
 	.nav-link:hover::after,
-	.nav-link.text-accent::after {
+	.nav-link[aria-current="page"]::after {
 		transform: scaleX(1);
 	}
 </style>

@@ -1,0 +1,69 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import { SITE_TITLE } from "../../consts";
+import { getPublishedPosts, getSortedTags } from "../../lib/posts";
+
+const posts = await getPublishedPosts();
+const sortedTags = getSortedTags(posts);
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Sujets - ${SITE_TITLE}`}
+			description={`Tous les sujets abordés sur ${SITE_TITLE}.`}
+		/>
+	</head>
+	<body class="min-h-screen flex flex-col bg-white text-[#333333]">
+		<Header />
+
+		<main
+			id="main"
+			class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"
+		>
+			<header class="mb-12 pb-8 border-b border-[#e6e6e6]">
+				<p class="text-xs font-semibold uppercase tracking-wider text-[#666666] mb-3">
+					Index · {sortedTags.length}{" "}
+					{sortedTags.length === 1 ? "sujet" : "sujets"}
+				</p>
+				<h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#15171a] mb-4">
+					Tous les sujets
+				</h1>
+				<p class="text-base text-[#555555]">
+					Classés par nombre d'articles publiés ({posts.length} articles au
+					total).
+				</p>
+			</header>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+				{sortedTags.map(({ tag, count }) => (
+					<a
+						href={`/blog/tag/${encodeURIComponent(tag)}/`}
+						class="group flex items-center justify-between gap-4 rounded-lg border border-[#e6e6e6] bg-white px-5 py-4 no-underline hover:border-[#15171a] transition-colors"
+					>
+						<span class="font-display text-lg font-bold text-[#15171a] group-hover:opacity-75 transition-opacity">
+							{tag}
+						</span>
+						<span class="shrink-0 rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#666666] group-hover:border-[#15171a] group-hover:text-[#15171a] transition-colors">
+							{count} {count === 1 ? "article" : "articles"}
+						</span>
+					</a>
+				))}
+			</div>
+
+			<div class="mt-12">
+				<a
+					href="/blog/"
+					class="text-sm font-medium text-[#666666] no-underline hover:text-[#15171a] transition-colors"
+				>
+					← Voir tous les articles
+				</a>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

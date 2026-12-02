@@ -1,16 +1,15 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import BaseHead from "../../components/BaseHead.astro";
 import Footer from "../../components/Footer.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 import Header from "../../components/Header.astro";
 import { SITE_TITLE } from "../../consts";
+import { getPublishedPosts, getSortedTags } from "../../lib/posts";
 
-const allPosts = await getCollection("blog");
-const posts = allPosts
-	.filter((post) => !post.data.draft)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = await getPublishedPosts();
+const sortedTags = getSortedTags(posts);
+const topTags = sortedTags.slice(0, 10);
 ---
 
 <!doctype html>
@@ -21,54 +20,104 @@ const posts = allPosts
 			description={`Tous les articles publiés sur ${SITE_TITLE}.`}
 		/>
 	</head>
-	<body class="min-h-screen">
+	<body class="min-h-screen flex flex-col bg-white text-[#333333]">
 		<Header />
-		<main id="main" class="max-w-6xl mx-auto px-4 py-12 md:py-16">
-			<h1 class="text-5xl font-extrabold mb-12 text-black">Articles</h1>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+		<main
+			id="main"
+			class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"
+		>
+			<header class="mb-10 pb-8 border-b border-[#e6e6e6]">
+				<p class="text-xs font-semibold uppercase tracking-wider text-[#666666] mb-3">
+					Archives · {posts.length}{" "}
+					{posts.length === 1 ? "article" : "articles"}
+				</p>
+				<h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#15171a] mb-6">
+					Articles
+				</h1>
+
+				{topTags.length > 0 && (
+					<div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide sm:flex-wrap">
+						<span class="shrink-0 rounded-full border border-[#15171a] bg-[#15171a] px-3 py-1 text-xs font-medium text-white">
+							Tous
+						</span>
+						{topTags.map(({ tag }) => (
+							<a
+								href={`/blog/tag/${encodeURIComponent(tag)}/`}
+								class="shrink-0 rounded-full border border-[#e6e6e6] px-3 py-1 text-xs font-medium text-[#555555] no-underline hover:border-[#15171a] hover:text-[#15171a] transition-colors"
+							>
+								{tag}
+							</a>
+						))}
+						{sortedTags.length > topTags.length && (
+							<a
+								href="/blog/tags/"
+								class="shrink-0 px-2 py-1 text-xs font-semibold text-[#15171a] no-underline hover:opacity-70 transition-opacity"
+							>
+								Tous les sujets ({sortedTags.length}) →
+							</a>
+						)}
+					</div>
+				)}
+			</header>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
 				{posts.map((post, index) => {
 					const imageSrc = post.data.image?.src;
 					const imageAlt = post.data.image?.alt || "";
 					return (
-						<article class="group relative flex flex-col">
+						<article class="group flex flex-col">
 							<a href={`/blog/${post.id}/`} class="block no-underline">
 								{imageSrc && (
-									<div class="w-full h-48 overflow-hidden">
+									<div class="w-full aspect-[16/10] overflow-hidden rounded-sm border border-[#e6e6e6] bg-[#f6f6f6] mb-4">
 										<Image
-											width={400}
-											height={200}
+											width={480}
+											height={300}
 											src={imageSrc}
 											alt={imageAlt}
-											class="w-full h-full object-cover"
+											class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
 											loading={index < 6 ? "eager" : "lazy"}
 											decoding={index < 6 ? "sync" : "async"}
 										/>
 									</div>
 								)}
-								<div class="p-6">
-									<h2 class="text-xl font-bold mb-2 text-black hover:text-accent transition-colors">
-										{post.data.title}
-									</h2>
-									<p class="text-gray-600 mb-3 text-sm">
-										<FormattedDate date={post.data.pubDate} />
-										{post.data.author && ` • ${post.data.author}`}
-										{post.data.tags && post.data.tags.length > 0 && (
-											<span class="ml-2">{post.data.tags.join(", ")}</span>
-										)}
-									</p>
-								</div>
+								<h2 class="font-display text-xl font-bold leading-snug text-[#15171a] group-hover:opacity-75 transition-opacity mb-2">
+									{post.data.title}
+								</h2>
+								<p class="text-sm text-[#555555] leading-relaxed line-clamp-2 mb-3">
+									{post.data.description}
+								</p>
 							</a>
+
+							<div class="mt-auto flex flex-wrap items-center gap-2 pt-1 text-xs text-[#666666]">
+								<span class="font-medium uppercase tracking-wider text-[#15171a]">
+									<FormattedDate date={post.data.pubDate} short />
+								</span>
+								{post.data.tags && post.data.tags.length > 0 && (
+									<div class="flex flex-wrap gap-1.5">
+										{post.data.tags.slice(0, 3).map((tag) => (
+											<a
+												href={`/blog/tag/${encodeURIComponent(tag)}/`}
+												class="rounded-full border border-[#e6e6e6] px-2 py-0.5 text-[11px] font-medium text-[#666666] no-underline hover:border-[#15171a] hover:text-[#15171a] transition-colors"
+											>
+												{tag}
+											</a>
+										))}
+									</div>
+								)}
+							</div>
 						</article>
 					);
 				})}
 			</div>
+
 			{posts.length === 0 && (
-				<p class="text-center text-gray-600 py-12">
+				<p class="text-center text-[#666666] py-12">
 					Aucun article publié pour le moment.
 				</p>
 			)}
 		</main>
+
 		<Footer />
 	</body>
 </html>
