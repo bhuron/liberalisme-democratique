@@ -1,10 +1,8 @@
 ---
-import { Image } from "astro:assets";
-import AboutHeroImage from "../assets/ghost-images/valery-tenevoy-i1y9j2dc88s-unsplash-2.jpg";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 ---
 
 <!doctype html>
@@ -12,7 +10,7 @@ import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 	<head>
 		<BaseHead
 			title={`À propos - ${SITE_TITLE}`}
-			description="Présentation du blog et de son auteur"
+			description="Pourquoi ce blog existe, comment il est écrit, et comment il utilise l'IA."
 		/>
 	</head>
 	<body class="min-h-screen flex flex-col bg-white text-[#333333]">
@@ -25,40 +23,90 @@ import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 			<article>
 				<header class="mb-10 sm:mb-12">
 					<p class="text-xs font-semibold uppercase tracking-wider text-[#666666] mb-3">
-						{SITE_TITLE}
+						Le blog
 					</p>
 					<h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#15171a] mb-4">
 						À propos
 					</h1>
-					<p class="text-lg sm:text-xl text-[#444444] leading-relaxed max-w-3xl mb-8">
-						{SITE_DESCRIPTION}
+					<p class="text-lg sm:text-xl text-[#444444] leading-relaxed max-w-3xl">
+						{SITE_TITLE} est un blog indépendant consacré à la politique, à
+						l'économie et à la technologie. Il existe pour donner de la
+						visibilité à des perspectives, des voix et des aires géographiques
+						dont on parle peu en France — ou dont on parle d'une manière qui
+						écrase leur complexité.
 					</p>
-					<div class="w-full overflow-hidden rounded-sm border border-[#e6e6e6] bg-[#f6f6f6]">
-						<Image
-							width={1200}
-							height={560}
-							src={AboutHeroImage}
-							alt="Image de présentation du blog"
-							class="w-full h-64 sm:h-80 md:h-96 object-cover"
-							loading="eager"
-							fetchpriority="high"
-						/>
-					</div>
 				</header>
 
 				<div class="max-w-[720px] mx-auto">
 					<div class="prose max-w-none">
+						<h2>Pourquoi ce blog</h2>
 						<p>
-							Blog de <strong>{SITE_AUTHOR}</strong>. Politique, économie,
-							technologie.
+							Le discours public français est étroit. Les mêmes sujets, les
+							mêmes positions, les mêmes raccourcis y reviennent. Ce blog existe
+							pour élargir un peu cet espace : regarder ailleurs, lire d'autres
+							sources, prendre au sérieux des trajectoires auxquelles on ne
+							prête pas attention ici.
+						</p>
+						<p>
+							Il ne s'agit pas de défendre une ligne ou de distribuer des
+							brevets d'hétérodoxie. Il s'agit de rendre visibles des
+							perspectives et des réalités qui, en France, sont souvent absentes
+							ou déformées.
 						</p>
 
-						<h2>Thèmes</h2>
+						<h2>Ce que vous trouverez ici</h2>
+						<p>
+							On y parle d'IA, d'économie, de géopolitique, de démocratie et de
+							souveraineté, d'éducation et d'esprit critique, de libéralisme.
+							Une attention particulière est portée à la Russie, à la Chine, à
+							l'Europe et aux États-Unis.
+						</p>
+
+						<h2>Le ton</h2>
+						<p>
+							Le ton est volontairement neutre, presque ennuyeux. Pas de
+							posture, pas de prédiction, pas de formule. Les sources sont
+							explicites, les faits datés, les incertitudes dites.
+						</p>
+						<p>
+							Cette sobriété n'est pas une neutralité de façade. Elle protège
+							des thèses parfois hétérodoxes : le style ne doit pas faire le
+							travail de l'argument.
+						</p>
+
+						<h2>Indépendance</h2>
+						<p>
+							Le blog n'est pas sponsorisé. Aucun contenu n'est produit en
+							échange d'un paiement.
+						</p>
+
+						<h2>IA</h2>
+						<p>
+							Ce blog est aussi un terrain d'expérimentation pour l'IA. L'IA
+							intervient dans la recherche, la documentation, la relecture, les
+							illustrations, le code et la préparation de la publication. Les
+							textes sont écrits et validés par {SITE_AUTHOR} ; aucun texte
+							n'est publié sans relecture humaine.
+						</p>
+						<p>
+							L'IA n'est pas une source. Les sources restent vérifiables, et les
+							expérimentations sont documentées dans les articles.
+						</p>
+
+						<h2>Suivre</h2>
+						<p>
+							Le blog est aussi sur Mastodon, et le flux RSS permet de suivre
+							les publications sans passer par un réseau social.
+						</p>
 						<ul>
-							<li>Intelligence artificielle</li>
-							<li>Démocratie et souveraineté</li>
-							<li>Éducation et esprit critique</li>
-							<li>Libéralisme</li>
+							<li>
+								<a href="https://mastodon.online/@benoithuron" rel="me">
+									@benoithuron@mastodon.online
+								</a>
+							</li>
+							<li>
+								<a href="/rss.xml">Flux RSS</a>
+							</li>
 						</ul>
 					</div>
 
