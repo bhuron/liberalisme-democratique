@@ -2,7 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { SITE_AUTHOR, SITE_TITLE } from "../consts";
+import { SITE_TITLE } from "../consts";
 ---
 
 <!doctype html>
@@ -29,11 +29,10 @@ import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 						À propos
 					</h1>
 					<p class="text-lg sm:text-xl text-[#444444] leading-relaxed max-w-3xl">
-						{SITE_TITLE} est un blog indépendant consacré à la politique, à
-						l'économie et à la technologie. Il existe pour donner de la
-						visibilité à des perspectives, des voix et des aires géographiques
-						dont on parle peu en France — ou dont on parle d'une manière qui
-						écrase leur complexité.
+						{SITE_TITLE} est un blog consacré à la politique, à l’économie et à
+						la technologie. Il cherche à donner une place à des voix, des
+						perspectives et des régions du monde dont il est peu question en
+						France.
 					</p>
 				</header>
 
@@ -41,62 +40,39 @@ import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 					<div class="prose max-w-none">
 						<h2>Pourquoi ce blog</h2>
 						<p>
-							Le discours public français est étroit. Les mêmes sujets, les
-							mêmes positions, les mêmes raccourcis y reviennent. Ce blog existe
-							pour élargir un peu cet espace : regarder ailleurs, lire d'autres
-							sources, prendre au sérieux des trajectoires auxquelles on ne
-							prête pas attention ici.
+							Le débat public français laisse peu de place à certains sujets et
+							à certaines manières de les aborder. Ce blog se voudra hétérodoxe.
 						</p>
 						<p>
-							Il ne s'agit pas de défendre une ligne ou de distribuer des
-							brevets d'hétérodoxie. Il s'agit de rendre visibles des
-							perspectives et des réalités qui, en France, sont souvent absentes
-							ou déformées.
-						</p>
-
-						<h2>Ce que vous trouverez ici</h2>
-						<p>
-							On y parle d'IA, d'économie, de géopolitique, de démocratie et de
-							souveraineté, d'éducation et d'esprit critique, de libéralisme.
-							Une attention particulière est portée à la Russie, à la Chine, à
-							l'Europe et aux États-Unis.
+							Les articles portent notamment sur la politique, l’économie, la
+							géopolitique et les technologies, mais aussi sur l’éducation, la
+							démocratie et le libéralisme.
 						</p>
 
 						<h2>Le ton</h2>
 						<p>
-							Le ton est volontairement neutre, presque ennuyeux. Pas de
-							posture, pas de prédiction, pas de formule. Les sources sont
-							explicites, les faits datés, les incertitudes dites.
+							Commenter ou vulgariser ne dispense pas de citer ses sources ni de
+							tenir compte des faits. Les articles cherchent à exposer les
+							différents sujets avec précision, dans un ton aussi neutre que
+							possible, quitte à paraître ennuyeux.
 						</p>
 						<p>
-							Cette sobriété n'est pas une neutralité de façade. Elle protège
-							des thèses parfois hétérodoxes : le style ne doit pas faire le
-							travail de l'argument.
-						</p>
-
-						<h2>Indépendance</h2>
-						<p>
-							Le blog n'est pas sponsorisé. Aucun contenu n'est produit en
-							échange d'un paiement.
+							Les idées abordées peuvent être peu conventionnelles. Un ton sobre
+							leur laisse la chance d’être examinées pour elles-mêmes.
 						</p>
 
-						<h2>IA</h2>
+						<h2>Indépendance et intelligence artificielle</h2>
+						<p>Le blog n’est pas sponsorisé.</p>
 						<p>
-							Ce blog est aussi un terrain d'expérimentation pour l'IA. L'IA
-							intervient dans la recherche, la documentation, la relecture, les
-							illustrations, le code et la préparation de la publication. Les
-							textes sont écrits et validés par {SITE_AUTHOR} ; aucun texte
-							n'est publié sans relecture humaine.
-						</p>
-						<p>
-							L'IA n'est pas une source. Les sources restent vérifiables, et les
-							expérimentations sont documentées dans les articles.
+							Le blog sert aussi de terrain d’expérimentation pour
+							l’intelligence artificielle. Des outils d’IA peuvent être utilisés
+							à différentes étapes, de la recherche et de la rédaction à la
+							relecture, aux illustrations et au développement du site.
 						</p>
 
 						<h2>Suivre</h2>
 						<p>
-							Le blog est aussi sur Mastodon, et le flux RSS permet de suivre
-							les publications sans passer par un réseau social.
+							Les publications peuvent être suivies sur Mastodon ou par RSS.
 						</p>
 						<ul>
 							<li>
