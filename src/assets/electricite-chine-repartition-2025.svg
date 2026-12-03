@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img" aria-label="Barre empilée : sur 6 639 térawattheures d’électricité échangés en Chine en 2025, 6 352 l’ont été par des contrats de moyen et long terme, soit 95,7 %, et 287 sur le marché spot, soit 4,3 %">
+  <rect width="960" height="200" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="38" font-size="21" fill="#111827">6 352 TWh en contrats longs, 287 TWh sur le spot</text>
+    <text x="40" y="62" font-size="15" fill="#6b7280">électricité échangée en Chine en 2025, en térawattheures, sur 6 639,4 au total</text>
+
+    <text x="920" y="96" font-size="15" fill="#111827" text-anchor="end">marché spot : 287,2 TWh, soit <tspan font-weight="600">4,3 %</tspan></text>
+    <line x1="899" y1="104" x2="899" y2="110" stroke="#c2410c" stroke-width="1.5"/>
+
+    <rect x="40" y="110" width="841.9" height="72" fill="#2f4a6d"/>
+    <rect x="881.9" y="110" width="38.1" height="72" fill="#c2410c"/>
+
+    <text x="64" y="142" font-size="22" font-weight="600" fill="#ffffff">95,7 %</text>
+    <text x="64" y="164" font-size="15" fill="#cbd5e1">contrats de moyen et long terme, 6 352,2 TWh</text>
+  </g>
+</svg>
