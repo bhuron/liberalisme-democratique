@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="Graphique en barres horizontales : la part de l’industrie manufacturière dans le PIB en 2024 est de 22,5 % pour l’Asie de l’Est et du Pacifique et de 15,7 % pour les Philippines.">
+  <rect width="960" height="300" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="38" font-size="20" fill="#111827">Part de l’industrie manufacturière dans le PIB, 2024</text>
+    <text x="40" y="62" font-size="15" fill="#6b7280">en % du produit intérieur brut</text>
+
+    <!-- Grille verticale -->
+    <line x1="420" y1="92" x2="420" y2="240" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="540" y1="92" x2="540" y2="240" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="660" y1="92" x2="660" y2="240" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="780" y1="92" x2="780" y2="240" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="900" y1="92" x2="900" y2="240" stroke="#e5e7eb" stroke-width="1"/>
+
+    <!-- Asie de l’Est et du Pacifique : 22,5 % -->
+    <rect x="300" y="100" width="540" height="48" fill="#9fb2c9" rx="2"/>
+    <text x="288" y="130" font-size="16" fill="#111827" text-anchor="end">Asie de l’Est et du Pacifique</text>
+    <text x="852" y="130" font-size="17" font-weight="600" fill="#111827">22,5 %</text>
+
+    <!-- Philippines : 15,7 % -->
+    <rect x="300" y="168" width="376.8" height="48" fill="#2f4a6d" rx="2"/>
+    <text x="288" y="198" font-size="16" font-weight="600" fill="#111827" text-anchor="end">Philippines</text>
+    <text x="688.8" y="198" font-size="17" font-weight="600" fill="#111827">15,7 %</text>
+
+    <!-- Axe -->
+    <line x1="300" y1="240" x2="900" y2="240" stroke="#9ca3af" stroke-width="1.5"/>
+    <line x1="300" y1="240" x2="300" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="300" y="266" font-size="14" fill="#6b7280" text-anchor="middle">0</text>
+    <line x1="420" y1="240" x2="420" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="420" y="266" font-size="14" fill="#6b7280" text-anchor="middle">5</text>
+    <line x1="540" y1="240" x2="540" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="540" y="266" font-size="14" fill="#6b7280" text-anchor="middle">10</text>
+    <line x1="660" y1="240" x2="660" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="660" y="266" font-size="14" fill="#6b7280" text-anchor="middle">15</text>
+    <line x1="780" y1="240" x2="780" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="780" y="266" font-size="14" fill="#6b7280" text-anchor="middle">20</text>
+    <line x1="900" y1="240" x2="900" y2="246" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="900" y="266" font-size="14" fill="#6b7280" text-anchor="middle">25</text>
+
+  </g>
+</svg>
