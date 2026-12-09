@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Histogramme des téléchargements mensuels de LibreOffice de décembre 2023 à novembre 2026 : environ 3 millions de téléchargements par mois en 2024 et 2025, puis une nette montée à partir de septembre 2026 (4,7 millions), jusqu'à 6,0 millions en novembre.">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="88" y="34" font-size="21" fill="#111827">Téléchargements mensuels de LibreOffice</text>
+    <text x="88" y="58" font-size="15" fill="#6b7280">millions de téléchargements par mois, décembre 2023 – novembre 2026</text>
+    <g font-size="13" fill="#374151">
+      <rect x="88" y="70" width="11" height="11" fill="#2f4a6d"/>
+      <text x="106" y="80">décembre 2023 – août 2026</text>
+      <rect x="292" y="70" width="11" height="11" fill="#a6503c"/>
+      <text x="310" y="80">septembre – novembre 2026</text>
+    </g>
+    <g stroke="#e5e7eb" stroke-width="1">
+      <line x1="88" y1="383.69" x2="920" y2="383.69"/>
+      <line x1="88" y1="331.38" x2="920" y2="331.38"/>
+      <line x1="88" y1="279.08" x2="920" y2="279.08"/>
+      <line x1="88" y1="226.77" x2="920" y2="226.77"/>
+      <line x1="88" y1="174.46" x2="920" y2="174.46"/>
+      <line x1="88" y1="122.15" x2="920" y2="122.15"/>
+    </g>
+    <g font-size="13" fill="#6b7280" text-anchor="end">
+      <text x="76" y="440.5">0</text>
+      <text x="76" y="388.19">1</text>
+      <text x="76" y="335.88">2</text>
+      <text x="76" y="283.58">3</text>
+      <text x="76" y="231.27">4</text>
+      <text x="76" y="178.96">5</text>
+      <text x="76" y="126.65">6</text>
+    </g>
+    <line x1="88" y1="436" x2="920" y2="436" stroke="#9ca3af" stroke-width="1.5"/>
+    <g>
+      <rect x="92.06" y="294.15" width="15" height="141.85" fill="#2f4a6d"/>
+      <rect x="115.17" y="280.84" width="15" height="155.16" fill="#2f4a6d"/>
+      <rect x="138.28" y="284.6" width="15" height="151.4" fill="#2f4a6d"/>
+      <rect x="161.39" y="274.51" width="15" height="161.49" fill="#2f4a6d"/>
+      <rect x="184.5" y="286.9" width="15" height="149.1" fill="#2f4a6d"/>
+      <rect x="207.61" y="259.35" width="15" height="176.65" fill="#2f4a6d"/>
+      <rect x="230.72" y="294.73" width="15" height="141.27" fill="#2f4a6d"/>
+      <rect x="253.83" y="299.45" width="15" height="136.55" fill="#2f4a6d"/>
+      <rect x="276.94" y="302.92" width="15" height="133.08" fill="#2f4a6d"/>
+      <rect x="300.06" y="260.35" width="15" height="175.65" fill="#2f4a6d"/>
+      <rect x="323.17" y="272.99" width="15" height="163.01" fill="#2f4a6d"/>
+      <rect x="346.28" y="270.19" width="15" height="165.81" fill="#2f4a6d"/>
+      <rect x="369.39" y="296.88" width="15" height="139.12" fill="#2f4a6d"/>
+      <rect x="392.5" y="279.65" width="15" height="156.35" fill="#2f4a6d"/>
+      <rect x="415.61" y="271.22" width="15" height="164.78" fill="#2f4a6d"/>
+      <rect x="438.72" y="277.33" width="15" height="158.67" fill="#2f4a6d"/>
+      <rect x="461.83" y="269.49" width="15" height="166.51" fill="#2f4a6d"/>
+      <rect x="484.94" y="275.3" width="15" height="160.7" fill="#2f4a6d"/>
+      <rect x="508.06" y="291.03" width="15" height="144.97" fill="#2f4a6d"/>
+      <rect x="531.17" y="297.56" width="15" height="138.44" fill="#2f4a6d"/>
+      <rect x="554.28" y="280.45" width="15" height="155.55" fill="#2f4a6d"/>
+      <rect x="577.39" y="255.26" width="15" height="180.74" fill="#2f4a6d"/>
+      <rect x="600.5" y="250.33" width="15" height="185.67" fill="#2f4a6d"/>
+      <rect x="623.61" y="269.47" width="15" height="166.53" fill="#2f4a6d"/>
+      <rect x="646.72" y="276.87" width="15" height="159.13" fill="#2f4a6d"/>
+      <rect x="669.83" y="257.49" width="15" height="178.51" fill="#2f4a6d"/>
+      <rect x="692.94" y="260.8" width="15" height="175.2" fill="#2f4a6d"/>
+      <rect x="716.06" y="233.07" width="15" height="202.93" fill="#2f4a6d"/>
+      <rect x="739.17" y="263.56" width="15" height="172.44" fill="#2f4a6d"/>
+      <rect x="762.28" y="268.71" width="15" height="167.29" fill="#2f4a6d"/>
+      <rect x="785.39" y="248.84" width="15" height="187.16" fill="#2f4a6d"/>
+      <rect x="808.5" y="234.59" width="15" height="201.41" fill="#2f4a6d"/>
+      <rect x="831.61" y="232.64" width="15" height="203.36" fill="#2f4a6d"/>
+      <rect x="854.72" y="189.04" width="15" height="246.96" fill="#a6503c"/>
+      <rect x="877.83" y="135.93" width="15" height="300.07" fill="#a6503c"/>
+      <rect x="900.94" y="123.48" width="15" height="312.52" fill="#a6503c"/>
+    </g>
+    <path d="M 122.67 234.33 L 122.67 240.33 L 654.22 240.33 L 654.22 234.33" fill="none" stroke="#b9c0cb" stroke-width="1.2"/>
+    <text x="388.44" y="226.33" font-size="13" fill="#374151" text-anchor="middle">2024-2025 : plateau à environ 3,0 millions par mois</text>
+    <g font-size="15" font-weight="600" fill="#a6503c" text-anchor="middle">
+      <text x="862.22" y="180.04">4,7</text>
+      <text x="885.33" y="126.93">5,7</text>
+      <text x="908.44" y="114.48">6,0</text>
+    </g>
+    <g font-size="12" fill="#374151" text-anchor="middle">
+      <text x="99.56" y="462">déc.</text>
+      <text x="122.67" y="462">janv.</text>
+      <text x="192" y="462">avr.</text>
+      <text x="261.33" y="462">juil.</text>
+      <text x="330.67" y="462">oct.</text>
+      <text x="400" y="462">janv.</text>
+      <text x="469.33" y="462">avr.</text>
+      <text x="538.67" y="462">juil.</text>
+      <text x="608" y="462">oct.</text>
+      <text x="677.33" y="462">janv.</text>
+      <text x="746.67" y="462">avr.</text>
+      <text x="816" y="462">juil.</text>
+      <text x="885.33" y="462">oct.</text>
+    </g>
+    <g font-size="13" fill="#6b7280" text-anchor="middle">
+      <text x="99.56" y="490">2023</text>
+      <text x="249.78" y="490">2024</text>
+      <text x="527.11" y="490">2025</text>
+      <text x="792.89" y="490">2026</text>
+    </g>
+  </g>
+</svg>
