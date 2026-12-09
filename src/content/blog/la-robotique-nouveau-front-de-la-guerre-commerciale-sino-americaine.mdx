@@ -1,0 +1,66 @@
+---
+title: "La robotique, nouveau front de la guerre commerciale sino-américaine ?"
+description: "Entre restrictions à l’exportation et recherche de puces nationales, la robotique sino-américaine se heurte à un marché encore expérimental."
+pubDate: 2026-12-09
+author: Benoît Huron
+draft: false
+image:
+  src: ../../assets/robot.png
+  alt: "Un humanoïde blanc et noir, tête à visière sombre, debout dans un atelier de robotique encombré d’établis, d’écrans et d’étagères de composants."
+tags:
+  - Technologie
+  - IA
+  - Chine
+---
+
+import Figure from "../../components/Figure.astro";
+import unitreeG1 from "../../assets/unitree-g1-uav-expo-2024.jpg";
+import jetsonOrin from "../../assets/nvidia-jetson-agx-orin-devkit.png";
+
+La Chine a annoncé le 30 novembre un régime de licences à l’exportation pour certains robots haut de gamme et leurs composants. Aux États-Unis, l’administration examinerait une restriction sur les puces qui font fonctionner une grande partie de ces machines.
+
+Les contrôles chinois, qui [entreront en vigueur le 29 décembre](https://swt.fj.gov.cn/mqchzhfwpt/chzx/gzdt/202612/t20261203_7258525.htm), portent sur des robots à pattes ou à roues de haute performance, ainsi que sur leurs articulations intégrées, des logiciels et des technologies associés. Les humanoïdes commerciaux complets et les robots grand public moins performants sont largement épargnés.
+
+La mesure intervient après l’inscription, en juillet, des [appareils robotiques avancés fabriqués à l’étranger](https://docs.fcc.gov/public/attachments/DA-26-786A1.txt) sur la liste des équipements couverts par la Commission fédérale américaine des communications. Washington dispose d’un autre levier dans la chaîne de fabrication : les puces Jetson de Nvidia.
+
+Les modèles Orin et Thor fournissent la puissance de calcul embarquée permettant aux robots de percevoir leur environnement et d’agir. Des responsables américains [étudieraient une extension des restrictions](https://www.investing.com/news/stock-market-news/how-nvidias-billiondollar-turnaround-in-china-is-threatened-by-huangs-exit-5044929) à cette gamme, jusqu’ici restée à l’écart des principaux contrôles visant les puces d’IA destinées aux centres de données. Aucune décision sur les Jetson n’a encore été annoncée.
+
+[Un cofondateur anonyme d’une entreprise de robotique de Pékin](https://www.scmp.com/news/china/science/article/3377125/us-has-kill-switch-chinese-robots-it-self-destruct-button) décrit cette dépendance : « La plupart d’entre nous utilise des Nvidia Jetson Orin, et maintenant même la Jetson Thor de nouvelle génération, pour faire tourner nos robots. »
+
+<Figure
+  src={jetsonOrin}
+  alt="Une boîte en carton noir imprimée « Jetson AGX Orin Developer Kit », posée à côté d’un boîtier métallique gris à grille de ventilation."
+  caption="La Jetson AGX Orin en kit de développement : le calculateur embarqué qui équipe la plupart des humanoïdes chinois, et que la Jetson Thor prolonge."
+  source="Photo : Auledas — CC BY 4.0, Wikimedia Commons"
+  sourceUrl="https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png"
+/>
+
+Mais la dépendance joue dans les deux sens. Un humanoïde a besoin d’actionneurs pour faire bouger ses articulations ; ces composants figurent parmi les éléments les plus nombreux et les plus coûteux de la machine. Pour équiper un humanoïde complet, une estimation de Morgan Stanley reprise par le SCMP place leur coût autour de [22 000 dollars en Chine, contre 58 000 dollars hors de Chine](https://www.scmp.com/tech/article/3337151/china-packs-patent-punch-race-build-humanoid-robots). Tesla a lui-même certifié plus d’une douzaine de fournisseurs chinois pour les premières productions de son robot Optimus Gen 3.
+
+<Figure
+  src={unitreeG1}
+  alt="Un humanoïde gris et blanc à visière lumineuse bleue, debout sur une moquette à motifs rouges et noirs, entouré de visiteurs."
+  caption="Le G1 d’Unitree au salon UAV Expo 2024 : ses articulations motorisées comptent parmi les composants les plus coûteux d’un humanoïde."
+  source="Photo : Sayanesy — CC0, Wikimedia Commons"
+  sourceUrl="https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg"
+/>
+
+La Chine possède aussi une avance en volume sur un marché encore jeune. Ses fabricants ont représenté plus de [97 % des expéditions mondiales d’humanoïdes au premier semestre 2026](http://www.chinadaily.com.cn/a/202608/28/WS6a90f9dfe4b06d4aa055afa3.html), sur un total de 19 100 unités expédiées dans le monde. Sur la même période, la production chinoise a dépassé [40 000 unités](http://english.scio.gov.cn/m/pressroom/2026-10/20/content_118741583.html), d’après les autorités, qui anticipaient plus de 100 000 unités sur l’année.
+
+Dans les usines, les humanoïdes restent à l’essai. Chez BMW, le Figure 02 a participé à l’assemblage de plus de [30 000 véhicules X3 pendant un essai de onze mois](https://www.vedomosti.ru/technology/articles/2026/12/06/1417438-androidi-vihodyat) en Caroline du Sud. Mercedes-Benz, Siemens et des entreprises de logistique testent elles aussi des machines sur des tâches circonscrites.
+
+Le passage de la démonstration au travail quotidien reste difficile. Dans un centre d’entraînement de Liuzhou, des robots accomplissent des tâches simples à environ [20 % de la vitesse humaine](https://www.zawya.com/en/insights/china-and-asia-pacific/chinas-humanoid-robots-arent-smart-enough-to-take-your-job-yet-469012). Un objet mal placé ou une modification de l’éclairage peut suffire à perturber une opération apprise ailleurs, tout comme les erreurs de manipulation.
+
+Leur autonomie est une contrainte supplémentaire. La plupart des modèles fonctionnent [de deux à quatre heures par charge](https://www.mckinsey.com/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality). Un déploiement suppose aussi des stations de recharge, de la maintenance et une liaison avec les systèmes de l’usine. Les robots industriels spécialisés conservent leur place sur les opérations répétitives pour lesquelles ils ont été conçus.
+
+[Gartner prévoit](https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028) que moins de cent entreprises dépasseront le stade expérimental d’ici à 2028 et que moins de vingt atteindront la phase de production dans l’industrie et la logistique. Des groupes comme Samsung, LG ou Foxconn affichent pourtant des projets d’usines fortement robotisées autour de 2030.
+
+Pendant cette période expérimentale, les fabricants chinois cherchent à réduire leur dépendance aux composants américains. Unitree propose déjà plusieurs humanoïdes sans Jetson. UBTech s’est associé à Huawei pour intégrer des puces Ascend à ses robots, tandis que la RK3588 de Rockchip équipe surtout des modèles d’entrée et de milieu de gamme.
+
+La substitution ne sera pas triviale. Pour les robots haut de gamme, passer à une puce nationale comparable exige de reconstruire une grande partie des logiciels et de revalider les modèles d’IA, explique le directeur technique d’une entreprise de robotique du Zhejiang. Les outils d’entraînement et de simulation doivent eux aussi être adaptés. La transition reste possible, mais elle demanderait « beaucoup plus d’investissement en recherche et développement », dit-il.
+
+Les laboratoires chinois travaillent également sur les modèles qui guideront les machines. [DeepSeek recrute des chercheurs](https://www.ft.com/content/8591fdf6-be02-4d6c-838c-083c67a6c0de) pour développer une IA capable de guider des robots dans l’espace physique et d’exécuter des tâches de façon autonome. Moonshot et Z.ai ont approché des spécialistes de la robotique, tandis que MiniMax a publié des offres similaires.
+
+Ces travaux prolongent ceux des modèles de langage généralistes, déjà utilisés dans certaines expériences pour la planification et le contrôle des robots. DeepSeek a aussi investi dans Unitree lors de son introduction en Bourse ; les deux entreprises ont convenu de coopérer sur des modèles destinés aux humanoïdes. À terme, des modèles conçus pour plusieurs fabricants pourraient compléter ceux qui sont développés pour une machine particulière.
+
+La capacité à remplacer les puces et les logiciels américains se mettra ainsi en place pendant que les robots avancés cherchent encore leur usage industriel.
