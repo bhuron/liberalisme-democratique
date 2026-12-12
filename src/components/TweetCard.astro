@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+	url: string;
+	author: string;
+	handle: string;
+	text: string;
+	date?: string;
+	datetime?: string;
+	avatar?: ImageMetadata | string;
+	avatarAlt?: string;
+	image?: ImageMetadata | string;
+	imageAlt?: string;
+	lang?: string;
+	caption?: string;
+}
+
+const {
+	url,
+	author,
+	handle,
+	text,
+	date,
+	datetime,
+	avatar,
+	avatarAlt = "",
+	image,
+	imageAlt = "",
+	lang,
+	caption,
+} = Astro.props;
+
+function isTweetUrl(value: string): boolean {
+	try {
+		const { hostname } = new URL(value);
+		return [
+			"x.com",
+			"www.x.com",
+			"mobile.x.com",
+			"twitter.com",
+			"www.twitter.com",
+			"mobile.twitter.com",
+		].includes(hostname);
+	} catch {
+		return false;
+	}
+}
+
+const validUrl = isTweetUrl(url);
+const cleanHandle = handle.replace(/^@/, "");
+const initials = author
+	.split(/\s+/)
+	.filter(Boolean)
+	.map((part) => part[0])
+	.slice(0, 2)
+	.join("")
+	.toUpperCase();
+---
+
+{validUrl ? (
+	<figure class="not-prose my-10">
+		<a
+			href={url}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="group block !no-underline"
+			aria-label={`Voir le tweet de ${author} sur X`}
+		>
+			<div class="overflow-hidden rounded-sm border border-[#e6e6e6] bg-white transition-colors duration-200 group-hover:border-[#cccccc]">
+				<header class="flex items-center gap-3 border-b border-[#f0f0f0] px-5 py-4">
+					<div class="shrink-0">
+						{avatar ? (
+							typeof avatar === "string" ? (
+								<img
+									src={avatar}
+									alt={avatarAlt}
+									width={40}
+									height={40}
+									loading="lazy"
+									decoding="async"
+									class="h-10 w-10 rounded-full border border-[#e6e6e6] object-cover"
+								/>
+							) : (
+								<Image
+									src={avatar}
+									alt={avatarAlt}
+									width={40}
+									height={40}
+									loading="lazy"
+									decoding="async"
+									class="h-10 w-10 rounded-full border border-[#e6e6e6] object-cover"
+								/>
+							)
+						) : (
+							<span
+								class="flex h-10 w-10 items-center justify-center rounded-full bg-[#15171a] text-xs font-bold tracking-wide text-white"
+								aria-hidden="true"
+							>
+								{initials}
+							</span>
+						)}
+					</div>
+
+					<div class="min-w-0 flex-1">
+						<span class="block truncate text-sm font-semibold leading-tight text-[#15171a]">
+							{author}
+						</span>
+						<span class="block truncate text-xs leading-tight text-[#666666]">
+							@{cleanHandle}
+						</span>
+					</div>
+
+					<svg
+						viewBox="0 0 24 24"
+						aria-hidden="true"
+						class="h-4 w-4 shrink-0 fill-current text-[#999999] transition-colors group-hover:text-[#15171a]"
+					>
+						<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+					</svg>
+				</header>
+
+				<div class="px-5 py-5 sm:px-6 sm:py-6">
+					<blockquote cite={url} lang={lang} class="!m-0 !border-0 !p-0">
+						<div class="whitespace-pre-line break-words text-[1.0625rem] leading-relaxed text-[#222222] sm:text-lg">
+							{text}
+						</div>
+					</blockquote>
+
+					{image && (
+						<div class="mt-4 overflow-hidden rounded-sm border border-[#e6e6e6]">
+							{typeof image === "string" ? (
+								<img
+									src={image}
+									alt={imageAlt}
+									loading="lazy"
+									decoding="async"
+									class="h-auto w-full"
+								/>
+							) : (
+								<Image
+									src={image}
+									alt={imageAlt}
+									loading="lazy"
+									decoding="async"
+									class="h-auto w-full"
+								/>
+							)}
+						</div>
+					)}
+				</div>
+
+				<footer class="flex items-center justify-between gap-3 border-t border-[#f0f0f0] px-5 py-3 text-xs text-[#666666]">
+					<span>
+						{date &&
+							(datetime ? (
+								<time datetime={datetime}>{date}</time>
+							) : (
+								<span>{date}</span>
+							))}
+					</span>
+					<span class="inline-flex items-center gap-1 font-medium text-[#15171a]">
+						Voir sur X
+						<span
+							aria-hidden="true"
+							class="transition-transform duration-200 group-hover:translate-x-0.5"
+						>
+							↗
+						</span>
+					</span>
+				</footer>
+			</div>
+		</a>
+
+		{caption && (
+			<figcaption class="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-gray-500">
+				{caption}
+			</figcaption>
+		)}
+	</figure>
+) : (
+	<div class="my-6 text-sm italic text-gray-500">URL X invalide.</div>
+)}
