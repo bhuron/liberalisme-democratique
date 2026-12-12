@@ -59,6 +59,34 @@ tags:
 Le corps suit immédiatement. Ne mets pas `draft: false`. Ne touche à aucun autre
 fichier.
 
+## Tweets
+
+Pour citer un tweet, utilise le composant statique
+`src/components/TweetCard.astro`. Ne mets jamais le script officiel de X, un
+`blockquote` X ou `widgets.js` dans l'article.
+
+```mdx
+import TweetCard from "../../components/TweetCard.astro";
+
+<TweetCard
+  url="https://x.com/compte/status/123456789"
+  author="Nom affiché"
+  handle="@compte"
+  date="12 décembre 2026"
+  text="Texte exact du tweet."
+  lang="fr"
+/>
+```
+
+- `url`, `author`, `handle` et `text` sont obligatoires ;
+- `date`, `datetime`, `avatar`, `avatarAlt`, `image`, `imageAlt`, `lang` et
+  `caption` sont facultatifs ;
+- pour un avatar local, importer l'image depuis `src/assets/tweets/` et passer
+  `avatar={avatar}` ;
+- sans avatar, le composant affiche les initiales ;
+- reprendre le texte exact du tweet, sans le réécrire ;
+- placer la carte près du passage qui l'utilise, une carte par tweet.
+
 ## Style
 
 - Pas de steelman, pas de concession obligatoire, pas de thèse à démontrer.

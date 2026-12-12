@@ -136,6 +136,24 @@ insère dans l'article avec `edit` et écrit `illustrations.md`.
   proposition, pas une insertion.
 - Ne relance pas le rédacteur pour ajouter une illustration.
 
+## Tweets
+
+Quand l'utilisateur demande d'intégrer un tweet, ne demande pas d'embed X
+officiel et ne charge aucun script tiers : la carte statique
+`src/components/TweetCard.astro` est la seule méthode retenue.
+
+Pour préparer l'insertion, demande à l'utilisateur, si elles manquent :
+
+- l'URL exacte du tweet ;
+- le nom affiché de l'auteur ;
+- son identifiant (`@…`) ;
+- le texte exact du tweet ;
+- la date ;
+- l'avatar (facultatif).
+
+Le rédacteur insère ensuite le composant dans le brouillon MDX. Pour un avatar
+local, l'image va dans `src/assets/tweets/`.
+
 ## Réponse vide ou refus
 
 Si une étape revient avec une réponse vide, un `stopReason` en erreur ou

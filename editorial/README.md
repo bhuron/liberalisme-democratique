@@ -50,6 +50,51 @@ graphique à partir de chiffres déjà sourcés, insère dans l'article avec `ed
   largeur, légende courte, source discrète ; les vidéos par `YoutubeEmbed`, avec
   la même légende et la même source.
 
+## Tweets
+
+Pour citer un tweet dans un article, le rédacteur utilise le composant statique
+`src/components/TweetCard.astro`. Aucun script X, aucune iframe et aucun
+tracker ne sont chargés.
+
+```mdx
+import TweetCard from "../../components/TweetCard.astro";
+
+<TweetCard
+  url="https://x.com/compte/status/123456789"
+  author="Nom affiché"
+  handle="@compte"
+  date="12 décembre 2026"
+  text="Texte exact du tweet."
+  lang="fr"
+/>
+```
+
+Champs obligatoires : `url`, `author`, `handle`, `text`. Champs facultatifs :
+`date`, `datetime`, `avatar`, `avatarAlt`, `image`, `imageAlt`, `lang`,
+`caption`.
+
+Pour afficher l'avatar, l'enregistrer localement dans
+`src/assets/tweets/` et l'importer :
+
+```mdx
+import avatar from "../../assets/tweets/compte.webp";
+import TweetCard from "../../components/TweetCard.astro";
+
+<TweetCard
+  avatar={avatar}
+  avatarAlt="Photo de profil de Nom affiché"
+  url="https://x.com/compte/status/123456789"
+  author="Nom affiché"
+  handle="@compte"
+  date="12 décembre 2026"
+  text="Texte exact du tweet."
+/>
+```
+
+Sans avatar, le composant affiche les initiales. Ne pas utiliser l'embed officiel
+de X ni `widgets.js` : la carte est volontairement statique, sans consentement ni
+dépendance externe.
+
 ## Exemples de registre
 
 Le préparateur reçoit le catalogue des articles de référence
