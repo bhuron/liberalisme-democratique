@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="Histogramme des surfaces ukrainiennes passées sous contrôle russe selon Vladimir Poutine : 4 600 kilomètres carrés en 2024, environ 6 700 en 2025 et environ 8 100 en 2026.">
+  <rect width="960" height="470" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="32" y="40" font-size="19" fill="#6b7280">Surfaces ukrainiennes passées sous contrôle russe, en km²</text>
+    <text x="32" y="64" font-size="14" fill="#6b7280">chiffres annoncés par Vladimir Poutine le 10 décembre 2026, lors de l’émission « Итоги года »</text>
+    <g stroke="#e5e7eb" stroke-width="1">
+      <line x1="120" y1="131.1" x2="900" y2="131.1"/>
+      <line x1="120" y1="193.3" x2="900" y2="193.3"/>
+      <line x1="120" y1="255.6" x2="900" y2="255.6"/>
+      <line x1="120" y1="317.8" x2="900" y2="317.8"/>
+    </g>
+    <g font-size="14" fill="#6b7280" text-anchor="end">
+      <text x="104" y="136.1">8 000</text>
+      <text x="104" y="198.3">6 000</text>
+      <text x="104" y="260.6">4 000</text>
+      <text x="104" y="322.8">2 000</text>
+      <text x="104" y="385">0</text>
+    </g>
+    <line x1="120" y1="380" x2="900" y2="380" stroke="#9ca3af" stroke-width="1.5"/>
+    <rect x="255" y="236.9" width="90" height="143.1" rx="2" fill="#2f4a6d"/>
+    <text x="300" y="226.9" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">4 600</text>
+    <text x="300" y="412" font-size="14" fill="#374151" text-anchor="middle">2024</text>
+    <rect x="475" y="171.6" width="90" height="208.4" rx="2" fill="#2f4a6d"/>
+    <text x="520" y="161.6" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">6 700</text>
+    <text x="520" y="412" font-size="14" fill="#374151" text-anchor="middle">2025</text>
+    <rect x="695" y="128" width="90" height="252" rx="2" fill="#2f4a6d"/>
+    <text x="740" y="118" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">≈ 8 100</text>
+    <text x="740" y="412" font-size="14" fill="#374151" text-anchor="middle">2026</text>
+    <text x="32" y="446" font-size="13" fill="#9ca3af">Chiffres revendiqués par Moscou ; pour 2026, Vladimir Poutine évoque « plus de 8 000 km² » et environ 8 100 km².</text>
+  </g>
+</svg>
