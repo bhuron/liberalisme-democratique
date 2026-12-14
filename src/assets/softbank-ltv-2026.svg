@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" role="img" aria-label="Graphique en barres horizontales du LTV de SoftBank, en % : 17,0 % en mars 2026, 13,0 % en juin 2026 et 15,9 % au 30 septembre 2026 pour le calcul publié par le groupe ; environ 22 % selon des analystes cités par le Financial Times le 14 décembre 2026 ; plus de 30 % selon le LTV ajusté de S&amp;P fin novembre 2026. Deux repères en pointillés marquent les plafonds de 25 % et 35 %.">
+  <rect width="960" height="452" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="34" font-size="20" font-weight="600" fill="#111827">Le LTV de SoftBank, du chiffre publié aux estimations externes</text>
+    <text x="40" y="58" font-size="14" fill="#6b7280">Dette nette rapportée à la valeur des participations, en %</text>
+    <text x="675" y="96" font-size="13" fill="#6b7280" text-anchor="middle">plafond 25 %</text>
+    <text x="825" y="96" font-size="13" fill="#6b7280" text-anchor="middle">plafond 35 %</text>
+    <g stroke="#e5e7eb" stroke-width="1">
+      <line x1="450" y1="104" x2="450" y2="356"/>
+      <line x1="600" y1="104" x2="600" y2="356"/>
+      <line x1="750" y1="104" x2="750" y2="356"/>
+      <line x1="900" y1="104" x2="900" y2="356"/>
+    </g>
+    <g stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4">
+      <line x1="675" y1="104" x2="675" y2="356"/>
+      <line x1="825" y1="104" x2="825" y2="356"/>
+    </g>
+    <rect x="300" y="120" width="255.0" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="288" y="130" font-size="16" fill="#111827" text-anchor="end">LTV publié</text>
+    <text x="288" y="149" font-size="13" fill="#6b7280" text-anchor="end">mars 2026</text>
+    <text x="545.0" y="141" font-size="17" font-weight="600" fill="#ffffff" text-anchor="end">17,0 %</text>
+    <rect x="300" y="164" width="195.0" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="288" y="174" font-size="16" fill="#111827" text-anchor="end">LTV publié</text>
+    <text x="288" y="193" font-size="13" fill="#6b7280" text-anchor="end">juin 2026</text>
+    <text x="485.0" y="185" font-size="17" font-weight="600" fill="#ffffff" text-anchor="end">13,0 %</text>
+    <rect x="300" y="208" width="238.5" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="288" y="218" font-size="16" fill="#111827" text-anchor="end">LTV publié</text>
+    <text x="288" y="237" font-size="13" fill="#6b7280" text-anchor="end">30 septembre 2026</text>
+    <text x="528.5" y="229" font-size="17" font-weight="600" fill="#ffffff" text-anchor="end">15,9 %</text>
+    <rect x="300" y="266" width="330.0" height="30" fill="#a6503c" rx="2"/>
+    <text x="288" y="276" font-size="16" fill="#111827" text-anchor="end">Analystes cités par le FT</text>
+    <text x="288" y="295" font-size="13" fill="#6b7280" text-anchor="end">14 décembre 2026</text>
+    <text x="620.0" y="287" font-size="17" font-weight="600" fill="#ffffff" text-anchor="end">≈ 22 %</text>
+    <rect x="300" y="310" width="450.0" height="30" fill="#a6503c" rx="2"/>
+    <text x="288" y="320" font-size="16" fill="#111827" text-anchor="end">LTV ajusté S&amp;P</text>
+    <text x="288" y="339" font-size="13" fill="#6b7280" text-anchor="end">fin novembre 2026</text>
+    <text x="740.0" y="331" font-size="17" font-weight="600" fill="#ffffff" text-anchor="end">&gt; 30 %</text>
+    <polygon points="750,313 768,325 750,337" fill="#a6503c"/>
+    <line x1="300" y1="104" x2="300" y2="356" stroke="#9ca3af" stroke-width="1.5"/>
+    <line x1="300" y1="356" x2="900" y2="356" stroke="#9ca3af" stroke-width="1.5"/>
+    <line x1="300" y1="356" x2="300" y2="362" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="300" y="380" font-size="14" fill="#6b7280" text-anchor="middle">0 %</text>
+    <line x1="450" y1="356" x2="450" y2="362" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="450" y="380" font-size="14" fill="#6b7280" text-anchor="middle">10 %</text>
+    <line x1="600" y1="356" x2="600" y2="362" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="600" y="380" font-size="14" fill="#6b7280" text-anchor="middle">20 %</text>
+    <line x1="750" y1="356" x2="750" y2="362" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="750" y="380" font-size="14" fill="#6b7280" text-anchor="middle">30 %</text>
+    <line x1="900" y1="356" x2="900" y2="362" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="900" y="380" font-size="14" fill="#6b7280" text-anchor="middle">40 %</text>
+    <text x="40" y="412" font-size="13" fill="#6b7280">LTV ajusté S&amp;P : « supérieur à 30 % » ; chaque mesure suit son propre périmètre et sa propre date.</text>
+    <text x="40" y="432" font-size="13" fill="#6b7280">Plafonds affichés par SoftBank : 25 % en conditions normales, 35 % en circonstances exceptionnelles.</text>
+  </g>
+</svg>

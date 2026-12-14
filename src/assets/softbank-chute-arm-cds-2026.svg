@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552" role="img" aria-label="Graphique en deux panneaux. En haut, baisse depuis le sommet de juin 2026 : SoftBank Group environ −60 %, Arm environ −67 %. En bas, CDS à cinq ans en points de base : 516 le 26 novembre 2026, 585 le 5 décembre 2026 et environ 600 le 14 décembre 2026.">
+  <rect width="960" height="552" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="34" font-size="20" font-weight="600" fill="#111827">SoftBank : chute du titre, tension du crédit</text>
+    <text x="40" y="58" font-size="14" fill="#6b7280">Le titre et Arm reculent depuis leur sommet de juin ; les CDS à cinq ans grimpent en novembre-décembre 2026</text>
+    <text x="40" y="98" font-size="16" font-weight="600" fill="#111827">Baisse du titre depuis le sommet de juin 2026</text>
+    <text x="920" y="98" font-size="13" fill="#6b7280" text-anchor="end">en %</text>
+    <g stroke="#e5e7eb" stroke-width="1">
+      <line x1="395.0" y1="108" x2="395.0" y2="206"/>
+      <line x1="550.0" y1="108" x2="550.0" y2="206"/>
+      <line x1="705.0" y1="108" x2="705.0" y2="206"/>
+      <line x1="860.0" y1="108" x2="860.0" y2="206"/>
+    </g>
+    <line x1="240" y1="108" x2="240" y2="206" stroke="#9ca3af" stroke-width="1.5"/>
+    <rect x="240" y="116" width="465.00" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="228" y="130" font-size="16" fill="#111827" text-anchor="end">SoftBank Group</text>
+    <text x="228" y="149" font-size="13" fill="#6b7280" text-anchor="end">cours de Bourse</text>
+    <text x="693.0" y="137" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">≈ −60 %</text>
+    <rect x="240" y="164" width="519.25" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="228" y="178" font-size="16" fill="#111827" text-anchor="end">Arm</text>
+    <text x="228" y="197" font-size="13" fill="#6b7280" text-anchor="end">concepteur de puces</text>
+    <text x="747.2" y="185" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">≈ −67 %</text>
+    <line x1="240" y1="206" x2="860" y2="206" stroke="#9ca3af" stroke-width="1.5"/>
+    <line x1="240.0" y1="206" x2="240.0" y2="212" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="240.0" y="230" font-size="14" fill="#6b7280" text-anchor="middle">0</text>
+    <line x1="395.0" y1="206" x2="395.0" y2="212" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="395.0" y="230" font-size="14" fill="#6b7280" text-anchor="middle">20</text>
+    <line x1="550.0" y1="206" x2="550.0" y2="212" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="550.0" y="230" font-size="14" fill="#6b7280" text-anchor="middle">40</text>
+    <line x1="705.0" y1="206" x2="705.0" y2="212" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="705.0" y="230" font-size="14" fill="#6b7280" text-anchor="middle">60</text>
+    <line x1="860.0" y1="206" x2="860.0" y2="212" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="860.0" y="230" font-size="14" fill="#6b7280" text-anchor="middle">80</text>
+    <text x="40" y="294" font-size="16" font-weight="600" fill="#111827">CDS à cinq ans : le coût de l’assurance contre un défaut</text>
+    <text x="920" y="294" font-size="13" fill="#6b7280" text-anchor="end">en points de base</text>
+    <g stroke="#e5e7eb" stroke-width="1">
+      <line x1="328.6" y1="304" x2="328.6" y2="452"/>
+      <line x1="417.1" y1="304" x2="417.1" y2="452"/>
+      <line x1="505.7" y1="304" x2="505.7" y2="452"/>
+      <line x1="594.3" y1="304" x2="594.3" y2="452"/>
+      <line x1="682.9" y1="304" x2="682.9" y2="452"/>
+      <line x1="771.4" y1="304" x2="771.4" y2="452"/>
+      <line x1="860.0" y1="304" x2="860.0" y2="452"/>
+    </g>
+    <line x1="240" y1="304" x2="240" y2="452" stroke="#9ca3af" stroke-width="1.5"/>
+    <rect x="240" y="316" width="457.03" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="228" y="337" font-size="15" fill="#111827" text-anchor="end">26 novembre 2026</text>
+    <text x="685.0" y="337" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">516</text>
+    <rect x="240" y="364" width="518.14" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="228" y="385" font-size="15" fill="#111827" text-anchor="end">5 décembre 2026</text>
+    <text x="746.1" y="385" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">585</text>
+    <rect x="240" y="412" width="531.43" height="30" fill="#2f4a6d" rx="2"/>
+    <text x="228" y="433" font-size="15" fill="#111827" text-anchor="end">14 décembre 2026</text>
+    <text x="759.4" y="433" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end">≈ 600</text>
+    <line x1="240" y1="452" x2="860" y2="452" stroke="#9ca3af" stroke-width="1.5"/>
+    <line x1="240.0" y1="452" x2="240.0" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="240.0" y="478" font-size="14" fill="#6b7280" text-anchor="middle">0</text>
+    <line x1="328.6" y1="452" x2="328.6" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="328.6" y="478" font-size="14" fill="#6b7280" text-anchor="middle">100</text>
+    <line x1="417.1" y1="452" x2="417.1" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="417.1" y="478" font-size="14" fill="#6b7280" text-anchor="middle">200</text>
+    <line x1="505.7" y1="452" x2="505.7" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="505.7" y="478" font-size="14" fill="#6b7280" text-anchor="middle">300</text>
+    <line x1="594.3" y1="452" x2="594.3" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="594.3" y="478" font-size="14" fill="#6b7280" text-anchor="middle">400</text>
+    <line x1="682.9" y1="452" x2="682.9" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="682.9" y="478" font-size="14" fill="#6b7280" text-anchor="middle">500</text>
+    <line x1="771.4" y1="452" x2="771.4" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="771.4" y="478" font-size="14" fill="#6b7280" text-anchor="middle">600</text>
+    <line x1="860.0" y1="452" x2="860.0" y2="458" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="860.0" y="478" font-size="14" fill="#6b7280" text-anchor="middle">700</text>
+    <text x="40" y="508" font-size="13" fill="#6b7280">SoftBank a perdu environ 60 % depuis son sommet de juin (record en séance : 9 074 ¥) ; Arm, près des deux tiers.</text>
+    <text x="40" y="528" font-size="13" fill="#6b7280">Le 5 décembre, 585 points de base : plus haut depuis août 2009.</text>
+  </g>
+</svg>
