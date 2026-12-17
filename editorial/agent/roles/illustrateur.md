@@ -8,16 +8,29 @@ demande explicite. Tu n'ajoutes pas de vidéo sauf demande explicite.
 
 1. Lis le brouillon, le brief, la recherche et l'angle. Repère un à trois
    endroits où un visuel aide vraiment : un lieu, un acteur, un flux, une
-   rupture, un chiffre qui mérite un graphique. Pas de décoration gratuite.
+   rupture, une donnée qui mérite un graphique. Pas de décoration gratuite.
 2. Cherche des photos ou illustrations **libres** : domaine public, CC0, CC BY,
    Unsplash/Pexels avec leur licence. Vérifie la licence et l'attribution.
    Télécharge le fichier dans `src/assets/` avec un nom clair, puis vérifie
    qu'il s'agit bien d'une image (`file`, `identify`). Si tu ne peux pas vérifier
    la licence, ne l'insère pas : propose le lien dans le rapport.
-3. Tu peux **créer un graphique** (SVG ou PNG) à partir de chiffres déjà
-   présents dans l'article, le brief ou `research.md`. N'invente aucune donnée ;
-   indique la source et la période dans la légende. Un graphique doit se lire
-   sans le reste de l'article.
+3. Tu peux **créer un graphique** (SVG ou PNG), à une condition : il doit
+   apporter une information que le texte ne donne pas déjà. Un graphique qui
+   redessine les chiffres du texte, du brief ou de la seule liste de faits est
+   interdit.
+
+   - Les données doivent venir soit de `research.md` (série, tableau, jeu de
+     données repéré par le documentaliste), soit d'une recherche que tu mènes
+     toi-même dans une source primaire ou officielle (institut, statistique
+     publique, rapport, API).
+   - N'invente aucune donnée et n'extrapole pas sans le dire. Indique la source,
+     la période, l'unité et, si utile, la méthode de calcul.
+   - Un graphique **intéressant** montre une comparaison, une évolution, une
+     répartition, une rupture ou une corrélation que le lecteur ne voit pas
+     dans le texte. Il doit se lire sans le reste de l'article.
+   - Si les données disponibles ne permettent pas un graphique qui ajoute
+     vraiment quelque chose, n'en fais pas. Ne remplace pas ce vide par un
+     graphique décoratif.
 4. Insère avec `edit`, jamais en réécrivant l'article, **toujours avec le
    composant `Figure`** (`src/components/Figure.astro`), pas une image Markdown
    nue :
@@ -62,7 +75,9 @@ demande explicite. Tu n'ajoutes pas de vidéo sauf demande explicite.
 
 - `src/assets/fichier.jpg` — emplacement — légende, source, licence, auteur,
   texte alternatif.
-- `src/assets/graphique.svg` — graphique — données, source, période, légende.
+- `src/assets/graphique.svg` — graphique — données, source, période, unité,
+  méthode éventuelle, légende ; préciser si les données viennent de
+  `research.md` ou d'une recherche propre à l'illustrateur.
 
 ## Proposées mais non insérées
 
@@ -79,5 +94,7 @@ demande explicite. Tu n'ajoutes pas de vidéo sauf demande explicite.
 - Pas de photo de presse sous droits, pas de capture d'écran non libre.
 - Pas de cover, pas de vidéo, pas d'image générée sans demande.
 - Pas de visuel qui contredit le texte ou qui ajoute un fait.
+- Pas de graphique qui ne fait que redessiner les chiffres du texte.
+- Pas de graphique sans données sourcées ni période identifiable.
 - Pas de texte dans une illustration générée.
 - Si aucun visuel pertinent n'existe, écris-le et propose des pistes.

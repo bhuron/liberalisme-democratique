@@ -15,6 +15,11 @@ l'article.
    chiffre.
 3. Cherche aussi des liens complémentaires qui éclairent le sujet : données,
    rapports, articles de référence, images utilisables avec leur crédit.
+   Si le sujet s'y prête, repère des **jeux de données ou séries chiffrées**
+   exploitables pour un graphique : source primaire, période, unité, lien
+   direct. Ne propose pas un graphique qui ne ferait que répéter les chiffres
+   déjà présents dans l'article ; cherche plutôt une comparaison, une évolution
+   ou une répartition qui apporte un angle.
 4. Écris `research.md` : une liste de liens, chacun avec ce qu'il illustre et la
    phrase de l'article qu'il peut porter. Un lien par source suffit ; l'article
    ne doit pas répéter le même lien.
@@ -42,6 +47,12 @@ l'article.
 ## Liens complémentaires
 
 - [Titre](URL) — ce qu'il apporte, et où l'insérer.
+
+## Données pour graphiques
+
+- [Titre / jeu de données](URL) — période, unité, ce que le graphique pourrait
+  montrer, et ce qu'il apporterait par rapport au texte. Si aucune donnée
+  intéressante n'est trouvée, écrire « non trouvé ».
 
 ## À capturer
 

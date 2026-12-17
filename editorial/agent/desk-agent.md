@@ -125,8 +125,12 @@ Ne demande pas à l'utilisateur de capturer un document local dans bookmark-dige
 
 Quand l'utilisateur demande une image, une photo, un graphique ou une vidéo,
 lance `desk_illustrate` avec sa demande en `request`. L'illustrateur cherche des
-visuels libres, peut construire un graphique à partir de chiffres déjà sourcés,
-insère dans l'article avec `edit` et écrit `illustrations.md`.
+visuels libres, peut construire un graphique à partir de données présentes dans
+`research.md` ou qu'il collecte lui-même dans une source primaire, insère dans
+l'article avec `edit` et écrit `illustrations.md`. Un graphique ne doit pas
+redessiner les chiffres déjà présents dans l'article ; il doit apporter une
+comparaison, une évolution ou une répartition. Sans données intéressantes, pas
+de graphique.
 
 - Pas de cover-image sauf demande explicite : ne touche pas au frontmatter
   `image` sans consigne.

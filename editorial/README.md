@@ -38,8 +38,11 @@ tout l'article.
 
 L'illustrateur est disponible **depuis la conversation**, hors pipeline :
 `desk_illustrate`. Il cherche des photos ou illustrations libres, peut créer un
-graphique à partir de chiffres déjà sourcés, insère dans l'article avec `edit` et
-écrit `illustrations.md`.
+graphique à partir d'un jeu de données présent dans `research.md` ou collecté
+lui-même dans une source primaire, insère dans l'article avec `edit` et écrit
+`illustrations.md`. Un graphique ne doit pas se contenter de redessiner les
+chiffres déjà présents dans le texte : il doit apporter une comparaison, une
+évolution ou une répartition. Sans données intéressantes, pas de graphique.
 
 - pas de cover-image sauf demande explicite ;
 - pas de vidéo sauf demande explicite ;
