@@ -1,0 +1,64 @@
+---
+title: "L’IA ou l’art de repousser la facture"
+description: "Délais de paiement, garanties et dette financent les infrastructures d’IA, alors que les prêteurs deviennent plus sélectifs."
+image:
+  src: ../../assets/datacenter.png
+  alt: "Un long bâtiment gris de centre de données en cours de construction, charpente métallique apparente et unités de refroidissement sur le toit, avec deux grues à tour en arrière-plan ; à droite, des pylônes et un poste électrique à haute tension ; au premier plan, une piste en terre, des camions et des bungalows de chantier, dans une plaine sous un ciel bleu pâle."
+pubDate: 2026-12-18
+author: Benoît Huron
+draft: false
+tags:
+  - IA
+  - Finance
+  - Technologie
+---
+
+import Figure from "../../components/Figure.astro";
+import centreDonneesGoogle from "../../assets/google-data-center-council-bluffs-2017.jpg";
+import engagementsHorsBilan from "../../assets/engagements-hors-bilan-geants-ia-2020-2026.svg";
+
+Le 16 décembre, [TeraWulf a placé 5,25 milliards de dollars d’obligations](https://www.ft.com/content/6fbf3c08-04f2-4a45-9553-7e4ffdb92c02) pour construire un centre de données destiné à Anthropic dans le Kentucky. Le rendement approchait 11 %, un niveau si élevé que le futur locataire a accepté de prendre à sa charge une partie des intérêts.
+
+On peut voir une autre forme de cette pression financière dans les accords que [Nvidia a conclus avec Amazon](https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d), lui laissant jusqu’à 364 jours pour payer des dizaines de milliards de dollars de puces d’IA. Meta bénéficie de 90 jours. Entre fin janvier et fin octobre, les créances clients du fabricant ont plus que doublé et leur délai moyen d’encaissement est passé de 51 à 64 jours.
+
+Les dépenses des acteurs du secteur dépassent leur capacité d’autofinancement. L’investissement repose désormais sur la dette, les montages hors bilan et le crédit fournisseur, incitant les prêteurs à se montrer plus prudents.
+
+<Figure
+  src={centreDonneesGoogle}
+  alt="Vue aérienne au coucher du soleil du centre de données de Google à Council Bluffs, dans l’Iowa : un vaste bâtiment gris clair flanqué de ses équipements de refroidissement, entouré de champs et bordé par un lac."
+  caption="Le centre de données de Google à Council Bluffs (Iowa), photographié en février 2017. Les grands campus de calcul se financent de plus en plus par la dette et les engagements hors bilan."
+  source="Photo : Chad Davis — CC BY 2.0, via Wikimedia Commons"
+  sourceUrl="https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg"
+/>
+
+## Un marché sous tension
+
+Ce durcissement se voit d’abord auprès des banques. [OpenAI cherche à élargir](https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/) sa ligne de crédit renouvelable, portée à environ 5,2 milliards de dollars en juillet et encore inutilisée lors des discussions. Mais plusieurs banques hésitent à accroître leur exposition au laboratoire, encore loin d’être rentable : OpenAI devrait enregistrer un flux de trésorerie négatif de 45 milliards de dollars en 2026 — contre 25 milliards prévus auparavant — puis de 40 milliards en 2027. En novembre, le groupe a bien levé environ 11 milliards de dollars sur une valorisation de 1 250 milliards, sans retrouver la même marge bancaire qu’Anthropic, qui avait obtenu en septembre une ligne de crédit de 15 milliards avant son entrée en Bourse.
+
+La méfiance gagne aussi les partenaires du secteur sur le marché du crédit. Le 16 décembre, le coût de la protection contre un défaut à cinq ans — les credit default swaps (*CDS*) — atteignait 373 points de base pour Oracle et 605 pour SoftBank, soit des hausses sur un an de 162 % pour le premier et de 109 % pour le second. Les deux groupes accompagnent OpenAI dans le déploiement de ses centres de données.
+
+La même tension touche les [*neoclouds*](https://www.ft.com/content/c414dcd8-6714-4ddd-94d1-30a7db3d9157), ces entreprises qui achètent des puces pour louer leur puissance de calcul. L’australien Firmus cherche des fonds après avoir retiré son projet d’introduction en Bourse. Le britannique Nscale est dans une situation comparable et son principal centre est à l’arrêt faute de financement. Chez Lambda, un contrat majeur avec Anthropic est menacé faute de centre prêt à temps, même si le laboratoire indique ne pas prévoir d’y mettre fin.
+
+« Le capital est désormais rationné », observe Cody Acree, analyste chez StoneX Financial. « L’appétit des prêteurs change. Nvidia ne peut pas tout faire. » Le fabricant de puces se retrouve pourtant au cœur du système : il détient des participations dans presque tous les grands neoclouds, avec 114 milliards de dollars d’investissements liés à l’IA à fin octobre et jusqu’à 150 milliards de garanties et autres engagements.
+
+Pour les acteurs plus modestes, Nvidia a proposé avec de grands investisseurs des plateformes destinées à mobiliser plus de 500 milliards de dollars de capitaux tiers. Le fabricant comptait garantir la valeur future du matériel à hauteur de 25 % de chaque projet. Des prêteurs ayant exigé davantage, aucune plateforme n’a encore conclu d’accord, et Nvidia se dit désormais prêt à dépasser ce seuil. Jensen Huang, son directeur général, a aussi annoncé un projet de location des puces plutôt que de vente : les neoclouds auraient moins d’argent à lever pour s’équiper, mais le fournisseur conserverait la propriété des équipements et en supporterait le financement.
+
+Les plus grands clients disposent de leviers plus larges, mais tirent eux aussi sur leur bilan. Meta a annoncé vouloir lever jusqu’à 100 milliards de dollars en actions, en plus de la dette émise pour ses investissements. Amazon s’est doté d’une [facilité de financement fournisseurs](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) autorisant jusqu’à 80 milliards de dollars de tirages à taux variable pour certains achats, avec les actifs acquis en garantie, une ligne mobilisable à sa discrétion entre 2027 et 2028.
+
+Le montage de TeraWulf dans le Kentucky pousse cette ingénierie encore plus loin. La dette est logée dans une société dédiée au projet de Hawesville, avec un coupon de 10,25 %. Anthropic prend à sa charge 1,6875 point, ce qui ramène le taux supporté par le promoteur à environ 8,6 %. Sur cinq ans, les intérêts frôlent 2,6 milliards de dollars, près de la moitié du montant emprunté. Pour boucler l’opération, Google apporte une garantie liée aux loyers d’Anthropic : en cas de défaut du locataire, il peut payer les loyers et reprendre le bail, ou verser une indemnité et entrer au capital du projet. TeraWulf paie jusqu’à 656 millions de dollars pour ce filet de sécurité et en récupère le coût auprès d’Anthropic sur la durée du bail. Mais la garantie ne prend effet qu’une fois les travaux achevés — les prêteurs restent exposés aux retards et aux dépassements de coûts pendant toute la construction.
+
+Ces engagements s’ajoutent à une dette déjà en forte hausse dans les bilans. Dans son [rapport de novembre](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-borrowing-by-businesses-and-households.htm), la Réserve fédérale américaine recense plus de 680 milliards de dollars d’émissions de dette liées au calcul avancé pendant les dix premiers mois de 2026, contre 130 milliards pour toute l’année 2023. L’encours de dette publique associé dépassait 1 100 milliards en octobre.
+
+<Figure
+  src={engagementsHorsBilan}
+  alt="Histogramme empilé des dettes et engagements des sept grands groupes du calcul avancé, en milliards de dollars, de 2020 à 2026 (T2). La dette au bilan passe de 346 à 879 milliards, les baux non commencés de 47 à 1 019 milliards et les garanties et engagements de 80 à 2 068 milliards ; le total atteint 3 966 milliards à mi-2026."
+  caption="À mi-2026, les engagements hors bilan des sept groupes étudiés par la Fed (baux non commencés, garanties et engagements contractuels) atteignaient 3 087 milliards de dollars, soit 3,5 fois leur dette inscrite au bilan (879 milliards)."
+  source="Données : Réserve fédérale, Financial Stability Report, novembre 2026, encadré 2.2, figure C (2020-2026, T2)"
+  sourceUrl="https://www.federalreserve.gov/publications/2026-november-financial-stability-report-borrowing-by-businesses-and-households.htm"
+/>
+
+Véhicules ad hoc, garanties et crédit privé relient désormais promoteurs et clients à d’autres prêteurs, dont des assureurs et des fonds de pension. « Ces projets reposent de plus en plus sur des financements externes, notamment des passifs hors bilan, des financements circulaires et des structures complexes », a averti [Michelle Bowman](https://www.ft.com/content/23ab4256-96d2-4321-b0ef-de661412e14e), vice-présidente de la Fed chargée de la supervision, le 16 décembre. Pour les prêteurs comme pour les investisseurs, il devient plus difficile de savoir qui porte vraiment le risque. Si la rentabilité déçoit, Bowman envisage une correction des actions, une hausse des coûts de financement et un accès plus restreint au crédit. Mais elle relève que les grandes banques américaines et les autres acteurs exposés sont pour la plupart bien capitalisés, ce qui devrait limiter les répercussions.
+
+Le même jour, le secrétaire américain au Trésor, Scott Bessent, s’est montré rassurant sur la solidité des grands groupes. « Pour l’économie, je ne suis pas inquiet d’un problème de dette ou de stabilité financière », a-t-il déclaré en rappelant leurs bénéfices, bien éloignés à ses yeux des entreprises de la bulle des années 1990.
+
+L’exposition aux entreprises d’IA dépasse pourtant les seuls bilans des géants de la tech. [Une étude du JPMorganChase Institute](https://www.jpmorganchase.com/institute/all-topics/household-financial-health/retail-investors-exposure-to-ai-stocks) portant sur près de 450 000 comptes autogérés évalue à 34 % la part moyenne des titres liés à l’IA, détenus directement ou par l’intermédiaire de fonds. Elle atteint 39 % chez les 18-29 ans, contre 25 % chez les 60 ans et plus.

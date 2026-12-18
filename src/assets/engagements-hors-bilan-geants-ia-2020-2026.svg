@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Histogramme empilé de la dette au bilan et des engagements hors bilan des sept grands groupes du calcul avancé, en milliards de dollars, de 2020 à 2026 (deuxième trimestre) : la dette au bilan passe de 346 à 879 milliards, les baux non commencés de 47 à 1 019 milliards et les garanties et engagements de 80 à 2 068 milliards ; le total atteint 3 966 milliards à mi-2026.">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="90" y="34" font-size="19" fill="#111827">Dette au bilan et engagements hors bilan des géants du calcul avancé</text>
+    <text x="90" y="56" font-size="14.5" fill="#6b7280">Milliards de dollars, 2020-2026 (T2) — sept groupes : Alphabet, Amazon, Broadcom, Meta, Microsoft, Nvidia, Oracle</text>
+    <rect x="90" y="74" width="16" height="12" rx="1.5" fill="#2f4a6d"/>
+    <text x="112" y="85" font-size="13.5" fill="#374151">Dette au bilan</text>
+    <rect x="252" y="74" width="16" height="12" rx="1.5" fill="#8fb0cf"/>
+    <text x="274" y="85" font-size="13.5" fill="#374151">Baux non commencés</text>
+    <rect x="456" y="74" width="16" height="12" rx="1.5" fill="#a6503c"/>
+    <text x="478" y="85" font-size="13.5" fill="#374151">Garanties et engagements contractuels</text>
+    <text x="78" y="465.00" font-size="14" fill="#6b7280" text-anchor="end">0</text>
+    <line x1="90" y1="378.18" x2="880" y2="378.18" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="78" y="383.18" font-size="14" fill="#6b7280" text-anchor="end">1 000</text>
+    <line x1="90" y1="296.36" x2="880" y2="296.36" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="78" y="301.36" font-size="14" fill="#6b7280" text-anchor="end">2 000</text>
+    <line x1="90" y1="214.55" x2="880" y2="214.55" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="78" y="219.55" font-size="14" fill="#6b7280" text-anchor="end">3 000</text>
+    <line x1="90" y1="132.73" x2="880" y2="132.73" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="78" y="137.73" font-size="14" fill="#6b7280" text-anchor="end">4 000</text>
+    <line x1="90" y1="460" x2="880" y2="460" stroke="#9ca3af" stroke-width="1.5"/>
+    <rect x="109.0" y="431.69" width="62" height="28.31" fill="#2f4a6d"/>
+    <rect x="109.0" y="427.85" width="62" height="3.84" fill="#8fb0cf"/>
+    <rect x="109.0" y="421.34" width="62" height="6.51" fill="#a6503c"/>
+    <text x="140" y="413.34" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">472</text>
+    <text x="140" y="484" font-size="16" fill="#374151" text-anchor="middle">2020</text>
+    <rect x="219.0" y="427.86" width="62" height="32.14" fill="#2f4a6d"/>
+    <rect x="219.0" y="423.39" width="62" height="4.47" fill="#8fb0cf"/>
+    <rect x="219.0" y="412.06" width="62" height="11.33" fill="#a6503c"/>
+    <text x="250" y="404.06" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">586</text>
+    <text x="250" y="484" font-size="16" fill="#374151" text-anchor="middle">2021</text>
+    <rect x="329.0" y="423.39" width="62" height="36.61" fill="#2f4a6d"/>
+    <rect x="329.0" y="418.65" width="62" height="4.74" fill="#8fb0cf"/>
+    <rect x="329.0" y="404.53" width="62" height="14.12" fill="#a6503c"/>
+    <text x="360" y="396.53" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">678</text>
+    <text x="360" y="484" font-size="16" fill="#374151" text-anchor="middle">2022</text>
+    <rect x="439.0" y="417.73" width="62" height="42.27" fill="#2f4a6d"/>
+    <rect x="439.0" y="410.13" width="62" height="7.60" fill="#8fb0cf"/>
+    <rect x="439.0" y="392.34" width="62" height="17.79" fill="#a6503c"/>
+    <text x="470" y="384.34" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">827</text>
+    <text x="470" y="484" font-size="16" fill="#374151" text-anchor="middle">2023</text>
+    <rect x="549.0" y="418.95" width="62" height="41.05" fill="#2f4a6d"/>
+    <rect x="549.0" y="400.04" width="62" height="18.91" fill="#8fb0cf"/>
+    <rect x="549.0" y="375.05" width="62" height="25.00" fill="#a6503c"/>
+    <text x="580" y="367.05" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">1 038</text>
+    <text x="580" y="484" font-size="16" fill="#374151" text-anchor="middle">2024</text>
+    <rect x="659.0" y="405.75" width="62" height="54.25" fill="#2f4a6d"/>
+    <rect x="659.0" y="362.05" width="62" height="43.70" fill="#8fb0cf"/>
+    <rect x="659.0" y="309.90" width="62" height="52.15" fill="#a6503c"/>
+    <text x="690" y="301.90" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">1 835</text>
+    <text x="690" y="484" font-size="16" fill="#374151" text-anchor="middle">2025</text>
+    <rect x="769.0" y="388.06" width="62" height="71.94" fill="#2f4a6d"/>
+    <rect x="769.0" y="304.67" width="62" height="83.39" fill="#8fb0cf"/>
+    <rect x="769.0" y="135.48" width="62" height="169.19" fill="#a6503c"/>
+    <text x="800" y="127.48" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">3 966</text>
+    <text x="800" y="484" font-size="16" fill="#374151" text-anchor="middle">2026</text>
+    <text x="800" y="503" font-size="13" fill="#6b7280" text-anchor="middle">T2</text>
+    <g>
+      <rect x="106" y="152" width="4" height="39" fill="#a6503c"/>
+      <rect x="106" y="191" width="4" height="19" fill="#8fb0cf"/>
+      <text x="122" y="170" font-size="16" font-weight="600" fill="#111827">3 087 Md$ hors bilan à mi-2026</text>
+      <text x="122" y="191" font-size="13.5" fill="#6b7280">baux non commencés + garanties et engagements</text>
+      <text x="122" y="210" font-size="13.5" fill="#6b7280">soit 3,5 fois la dette inscrite au bilan (879 Md$)</text>
+    </g>
+    <text x="90" y="528" font-size="12.5" fill="#9ca3af">Lecture : 2026 correspond au deuxième trimestre. Source : Réserve fédérale, Financial Stability Report, novembre 2026, encadré 2.2, figure C.</text>
+  </g>
+</svg>
